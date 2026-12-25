@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padhai Tube</title>
+<meta name="claude:search" content="Padhai Tube is a study video app for Class 9 and 10 students who think in Hindi. Students pick class and subject, browse chapter cards, and open a chapter to watch a hand-picked YouTube one-shot video with a Hindi summary and key English words beside it. It looks like a friendly YouTube-style learning app with a player, chapter grid, search and watched ticks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6ff,#0c0f2e);--card:light-dark(#ffffff,#161a45);--ink:light-dark(#171b52,#eef0ff);--muted:light-dark(#545a8c,#aeb3e0);--line:light-dark(#dde2f7,#272c66);--brand:#1b1f5e;--acc:#ffb000;--hi:light-dark(#b93d0b,#ffb27a);--hg:light-dark(#1d4ed8,#9cc0ff);--ok:light-dark(#0f7a3d,#6ee7a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:var(--brand);color:#fff;position:sticky;top:0;z-index:5}
+.top .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font:800 26px/1 "Baloo 2";text-decoration:none;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.logo i{width:30px;height:22px;border-radius:7px;background:var(--acc);display:grid;place-items:center}
+.logo i:after{content:"";border-left:9px solid var(--brand);border-block:6px solid transparent;margin-left:2px}
+.logo b{color:var(--acc)}
+.search{flex:1 1 260px;display:flex}
+.search input{width:100%;min-height:44px;font-size:16px;padding:8px 16px;border-radius:999px;border:0;background:#fff;color:#171b52}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 48px}
+.hello{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.hello h1{font-size:clamp(28px,5vw,42px)}
+.hello p{margin:0;color:var(--muted)}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;padding:6px 16px;min-height:40px;border-radius:999px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--acc);color:#171b52}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--acc);color:#171b52}}
+.cont{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin:0 0 18px;text-decoration:none}
+.cont .th{width:120px;flex:none}
+.cont small{color:var(--muted);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card:hover{border-color:var(--brand)}
+.th{aspect-ratio:16/9;position:relative;background:linear-gradient(135deg,#1b1f5e,#3a3fa8);border-radius:inherit;overflow:hidden;display:grid;place-items:center}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th .n{font:800 44px/1 "Baloo 2";color:#ffffff38}
+.th .badge{position:absolute;left:8px;bottom:8px;background:#000b;color:#fff;font-size:13px;padding:1px 8px;border-radius:6px}
+.th .done{position:absolute;right:8px;top:8px;background:var(--ok);color:#fff;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px}
+:root .th .done{background:#0f7a3d}
+.card .b{padding:10px 12px 14px;display:flex;flex-direction:column;gap:2px}
+.card .b strong{font-size:17px;line-height:1.3}
+.card .b small{color:var(--muted);font-size:14px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px;color:var(--muted);margin:0 0 12px}
+.crumbs a{text-decoration:none;font-weight:600;color:var(--ink)}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start}
+@media(max-width:900px){.watch{grid-template-columns:minmax(0,1fr)}}
+.player{aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;position:relative}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .cover{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:linear-gradient(135deg,#1b1f5e,#3a3fa8);display:grid;place-items:center;color:#fff;text-decoration:none}
+.player .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.play{position:relative;width:76px;height:76px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 6px 24px #0006}
+.play:after{content:"";border-left:24px solid #171b52;border-block:15px solid transparent;margin-left:6px}
+.cover .hint{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,#000c);font-size:14px;text-align:start}
+.vt{font:700 20px/1.3 Mukta;margin:12px 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--muted);font-size:15px}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:0 10px;border:1px solid currentColor}
+.tag.hi{color:var(--hi)}.tag.hinglish{color:var(--hg)}.tag.unknown{color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.on{background:#0f7a3d;color:#fff;border-color:#0f7a3d}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 16px}
+.box h2{font-size:26px}
+.box .en{color:var(--muted);margin:2px 0 10px;font-size:15px}
+.box h3{font-size:19px;margin:14px 0 8px}
+.box p{margin:0}
+.words{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.words li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:6px 10px;border-radius:10px;background:var(--bg)}
+.words b{font-weight:700}
+.side{display:flex;flex-direction:column}
+.more{display:flex;flex-direction:column;gap:10px}
+.mini{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;text-decoration:none;padding:4px;border-radius:12px}
+.mini[aria-current=true]{background:var(--bg);outline:2px solid var(--acc)}
+.mini .th{border-radius:10px}
+.mini strong{font-size:15px;line-height:1.3;display:block}
+.mini small{color:var(--muted);font-size:13px}
+.nav2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav2 a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none}
+.nav2 small{display:block;color:var(--muted)}
+.nav2 .next{text-align:end}
+.tip{font-size:14px;color:var(--muted);margin:10px 0 0}
+footer{max-width:1240px;margin:0 auto;padding:16px 16px 32px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:0 0 6px;max-width:85ch}
+@media(prefers-reduced-motion:no-preference){.card,.seg button{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <a class="logo" href="#home"><i></i><span>पढ़ाई <b>ट्यूब</b></span></a>
+  <form class="search" role="search" id="sf"><input id="q" type="search" placeholder="अध्याय या शब्द खोजें: प्रकाश, Light, त्रिभुज…" aria-label="खोजें"></form>
+</div></div>
+<main id="app"><p>लोड हो रहा है…</p></main>
+<footer>
+  <p>वीडियो YouTube के अपने प्लेयर में चलते हैं। हम कोई वीडियो कॉपी नहीं करते, सिर्फ़ हर अध्याय के लिए अच्छे वीडियो चुनते हैं।</p>
+  <p>भाषा का टैग चैनल और वीडियो के नाम से लगाया गया अनुमान है। सार अध्याय के विषय से लिखा गया है। कक्षा 9 के अध्याय 2026-27 की नई NCERT किताबों (गणित मंजरी, Exploration) से हैं।</p>
+</footer>
+<script>
+const DATA = {"chapters": [{"cls": "10", "sub": "maths", "n": 1, "en": "Real Numbers", "hi": "वास्तविक संख्याएँ", "sum": "हर संख्या को अभाज्य गुणनखंडों में तोड़ना (अंकगणित की आधारभूत प्रमेय), HCF और LCM निकालना, और √2 जैसी संख्याएँ अपरिमेय क्यों हैं, यह साबित करना।", "terms": [["prime factorisation", "अभाज्य गुणनखंडन"], ["irrational number", "अपरिमेय संख्या"], ["HCF", "महत्तम समापवर्तक"], ["LCM", "लघुत्तम समापवर्त्य"]], "videos": [{"id": "MefNFO0b5AQ", "channel": "CARB ACADEMY", "title": "Class 10th maths Chapter 1 वास्तविक संख्या Real Number Hindi medium One shot", "lang": "hi", "checked": true}, {"id": "NvuiwEkGPkI", "channel": "Vedantu- CBSE Topper", "title": "Real Numbers in One-Shot CBSE Class 10 Maths Chapter 1", "lang": "hinglish", "checked": true}, {"id": "MX1iSpb4tRE", "channel": "Ritik Mishra - 9th & 10th", "title": "Real Numbers ONE SHOT Class 10 Maths Chapter 1", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 2, "en": "Polynomials", "hi": "बहुपद", "sum": "बहुपद के शून्यक क्या होते हैं, ग्राफ़ पर वे कहाँ दिखते हैं, और द्विघात बहुपद के शून्यकों और गुणांकों के बीच का संबंध।", "terms": [["zero of a polynomial", "बहुपद का शून्यक"], ["quadratic", "द्विघात"], ["coefficient", "गुणांक"]], "videos": [{"id": "kiegUjhq8Ao", "channel": "Ritik Mishra - 9th & 10th", "title": "Polynomials ONE SHOT Class 10 Maths Chapter 2", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 3, "en": "Pair of Linear Equations in Two Variables", "hi": "दो चरों वाले रैखिक समीकरणों का युग्म", "sum": "दो समीकरणों को साथ में हल करना: ग्राफ़ से, प्रतिस्थापन विधि से और विलोपन विधि से, और शब्द-प्रश्नों को समीकरण में बदलना।", "terms": [["substitution", "प्रतिस्थापन"], ["elimination", "विलोपन"], ["consistent", "संगत"], ["variable", "चर"]], "videos": [{"id": "uz1yjvlu-RU", "channel": "Ritik Mishra - 9th & 10th", "title": "Pair Of Linear Equations In Two Variables ONE SHOT Class 10 Maths Chapter 3", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 4, "en": "Quadratic Equations", "hi": "द्विघात समीकरण", "sum": "ax² + bx + c = 0 जैसे समीकरणों को गुणनखंड से और द्विघात सूत्र से हल करना, और विविक्तकर से मूलों की प्रकृति जानना।", "terms": [["roots", "मूल"], ["discriminant", "विविक्तकर"], ["quadratic formula", "द्विघात सूत्र"]], "videos": [{"id": "beHz_hYFGzY", "channel": "Magnet Brains Hindi Medium", "title": "Class 10 Maths Hindi Medium Chapter 4 Quadratic Equation Full Chapter Explanation", "lang": "hi", "checked": true}, {"id": "YzZb6D2-BjQ", "channel": "GYAANI KEEDA", "title": "Quadratic Equations Complete Chapter 4 One Shot", "lang": "hinglish", "checked": true}, {"id": "hayFtYnAB-Q", "channel": "Ritik Mishra - 9th & 10th", "title": "Quadratic Equations ONE SHOT Class 10 Maths Chapter 4", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 5, "en": "Arithmetic Progressions", "hi": "समांतर श्रेढ़ी", "sum": "ऐसे क्रम जिनमें हर बार एक ही संख्या जुड़ती है: n वाँ पद और पहले n पदों का योग निकालना।", "terms": [["common difference", "सार्व अंतर"], ["nth term", "n वाँ पद"], ["sum", "योग"]], "videos": [{"id": "vsGPaLIAW10", "channel": "Ritik Mishra - 9th & 10th", "title": "Arithmetic Progressions ONE SHOT Class 10 Maths Chapter 5", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 6, "en": "Triangles", "hi": "त्रिभुज", "sum": "समरूप त्रिभुज, आधारभूत समानुपातिकता प्रमेय (थेल्स प्रमेय), और दो त्रिभुज समरूप हैं यह पहचानने की कसौटियाँ।", "terms": [["similar", "समरूप"], ["proportional", "समानुपाती"], ["criterion", "कसौटी"]], "videos": [{"id": "sUWuC-hF4IQ", "channel": "Disha Online Classes", "title": "त्रिभुज क्लास 10 one shot by Sanjay Sir", "lang": "hi", "checked": true}, {"id": "nxo1ItY3oTo", "channel": "Ritik Mishra - 9th & 10th", "title": "Triangles ONE SHOT Class 10 Maths Chapter 6", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 7, "en": "Coordinate Geometry", "hi": "निर्देशांक ज्यामिति", "sum": "दो बिंदुओं के बीच की दूरी (दूरी सूत्र) और किसी रेखाखंड को दिए अनुपात में बाँटने वाला बिंदु (विभाजन सूत्र)।", "terms": [["distance formula", "दूरी सूत्र"], ["section formula", "विभाजन सूत्र"], ["origin", "मूल बिंदु"]], "videos": [{"id": "TXDyGK_GdNM", "channel": "Ritik Mishra - 9th & 10th", "title": "Coordinate Geometry ONE SHOT Class 10 Maths Chapter 7", "lang": "hinglish", "checked": true}, {"id": "9Us5-Q0V_C4", "channel": "Physics Wallah Foundation", "title": "Complete Coordinate Geometry in One Video by Ritik Sir Chapter 7", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 8, "en": "Introduction to Trigonometry", "hi": "त्रिकोणमिति का परिचय", "sum": "समकोण त्रिभुज में sin, cos, tan जैसे अनुपात, 0°, 30°, 45°, 60°, 90° के मान, और मुख्य सर्वसमिकाएँ।", "terms": [["ratio", "अनुपात"], ["hypotenuse", "कर्ण"], ["identity", "सर्वसमिका"]], "videos": [{"id": "wdaBwIv7Jso", "channel": "Ritik Mishra - 9th & 10th", "title": "Trigonometry ONE SHOT Class 10 Maths Chapter 8", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 9, "en": "Some Applications of Trigonometry", "hi": "त्रिकोणमिति के कुछ अनुप्रयोग", "sum": "त्रिकोणमिति से मीनार, पेड़ या इमारत की ऊँचाई और दूरी निकालना, उन्नयन और अवनमन कोण की मदद से।", "terms": [["angle of elevation", "उन्नयन कोण"], ["angle of depression", "अवनमन कोण"], ["line of sight", "दृष्टि रेखा"]], "videos": [{"id": "zcPfOq7Ert4", "channel": "Physics Wallah Foundation", "title": "SOME APPLICATIONS OF TRIGONOMETRY in 1 Shot FULL CHAPTER (Theory + PYQs)", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 10, "en": "Circles", "hi": "वृत्त", "sum": "वृत्त की स्पर्श रेखा: वह त्रिज्या पर लंब होती है, और बाहर के एक बिंदु से खींची गई दोनों स्पर्श रेखाएँ बराबर होती हैं।", "terms": [["tangent", "स्पर्श रेखा"], ["radius", "त्रिज्या"], ["secant", "छेदक रेखा"]], "videos": [{"id": "dazX40Ct7J0", "channel": "Ritik Mishra - 9th & 10th", "title": "Circles One Shot Class 10 Maths Chapter 10", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 11, "en": "Areas Related to Circles", "hi": "वृत्तों से संबंधित क्षेत्रफल", "sum": "वृत्त के टुकड़ों का क्षेत्रफल: त्रिज्यखंड (पिज़्ज़ा के स्लाइस जैसा) और वृत्तखंड, और चाप की लंबाई।", "terms": [["sector", "त्रिज्यखंड"], ["segment", "वृत्तखंड"], ["arc", "चाप"]], "videos": [{"id": "usf6lf_3DnU", "channel": "Ritik Mishra - 9th & 10th", "title": "Areas Related to Circles One Shot Class 10 Maths Chapter 11", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 12, "en": "Surface Areas and Volumes", "hi": "पृष्ठीय क्षेत्रफल और आयतन", "sum": "बेलन, शंकु, गोला जैसी आकृतियों को जोड़कर बनी चीज़ों का पृष्ठीय क्षेत्रफल और आयतन निकालना।", "terms": [["cylinder", "बेलन"], ["cone", "शंकु"], ["hemisphere", "अर्धगोला"], ["volume", "आयतन"]], "videos": [{"id": "9-__HOYREi8", "channel": "Ritik Mishra - 9th & 10th", "title": "Surface Areas and Volumes One Shot Class 10 Maths Chapter 12", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 13, "en": "Statistics", "hi": "सांख्यिकी", "sum": "वर्गीकृत आँकड़ों का माध्य, माध्यक और बहुलक निकालना।", "terms": [["mean", "माध्य"], ["median", "माध्यक"], ["mode", "बहुलक"], ["class interval", "वर्ग अंतराल"]], "videos": [{"id": "BPRM1J8QCb8", "channel": "Ritik Mishra - 9th & 10th", "title": "Statistics One Shot Class 10 Maths Chapter 13", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "maths", "n": 14, "en": "Probability", "hi": "प्रायिकता", "sum": "किसी घटना के होने की संभावना को संख्या में बताना: सिक्का, पासा और ताश के सवाल।", "terms": [["event", "घटना"], ["outcome", "परिणाम"], ["equally likely", "समप्रायिक"]], "videos": [{"id": "u1A7OvCJgIM", "channel": "Ritik Mishra - 9th & 10th", "title": "Probability One Shot Class 10 Maths Chapter 14", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 1, "en": "Chemical Reactions and Equations", "hi": "रासायनिक अभिक्रियाएँ एवं समीकरण", "sum": "रासायनिक समीकरण लिखना और संतुलित करना, अभिक्रियाओं के प्रकार (संयोजन, वियोजन, विस्थापन, रेडॉक्स), संक्षारण और विकृतगंधिता।", "terms": [["reactant", "अभिकारक"], ["product", "उत्पाद"], ["oxidation", "ऑक्सीकरण"], ["corrosion", "संक्षारण"]], "videos": [{"id": "gQ-X9wV8TXQ", "channel": "Exphub 9th &10th", "title": "Chemical Reactions and Equations CLASS 10 Science Complete Chapter Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 2, "en": "Acids, Bases and Salts", "hi": "अम्ल, क्षारक एवं लवण", "sum": "सूचकों से अम्ल और क्षारक पहचानना, pH स्केल, उदासीनीकरण, और बेकिंग सोडा, धोने का सोडा, ब्लीचिंग पाउडर जैसे रोज़ के लवण।", "terms": [["indicator", "सूचक"], ["neutralisation", "उदासीनीकरण"], ["salt", "लवण"]], "videos": [{"id": "qKl4mieovu0", "channel": "Exphub 9th &10th", "title": "Acids Bases and Salts CLASS 10 Science Complete Chapter Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 3, "en": "Metals and Non-metals", "hi": "धातु एवं अधातु", "sum": "धातुओं और अधातुओं के गुण, सक्रियता श्रेणी, आयनिक यौगिक, अयस्क से धातु निकालना और संक्षारण से बचाव।", "terms": [["reactivity series", "सक्रियता श्रेणी"], ["ore", "अयस्क"], ["alloy", "मिश्रधातु"]], "videos": [{"id": "YV1BFWi-AWY", "channel": "Exphub 9th &10th", "title": "Metals and Non Metals CLASS 10 Science Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 4, "en": "Carbon and its Compounds", "hi": "कार्बन एवं उसके यौगिक", "sum": "सहसंयोजी आबंध, कार्बन की शृंखला बनाने की क्षमता, समजातीय श्रेणी, एथेनॉल, एथेनॉइक अम्ल, साबुन और अपमार्जक।", "terms": [["covalent bond", "सहसंयोजी आबंध"], ["hydrocarbon", "हाइड्रोकार्बन"], ["functional group", "प्रकार्यात्मक समूह"]], "videos": [{"id": "mb3csoFqLGs", "channel": "Exphub 9th &10th", "title": "Carbon and its Compounds Class 10th Science One Shot Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 5, "en": "Life Processes", "hi": "जैव प्रक्रम", "sum": "शरीर को ज़िंदा रखने वाले काम: पोषण, श्वसन, पौधों और जंतुओं में परिवहन, और उत्सर्जन।", "terms": [["photosynthesis", "प्रकाश संश्लेषण"], ["respiration", "श्वसन"], ["excretion", "उत्सर्जन"]], "videos": [{"id": "2anxgj0TUgQ", "channel": "Exphub 9th &10th", "title": "Life Processes Complete Chapter CLASS 10 Science Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 6, "en": "Control and Coordination", "hi": "नियंत्रण एवं समन्वय", "sum": "तंत्रिका तंत्र, प्रतिवर्ती क्रिया, मस्तिष्क के भाग, पौधों के हॉर्मोन और मनुष्य की अंतःस्रावी ग्रंथियाँ।", "terms": [["neuron", "तंत्रिका कोशिका"], ["reflex action", "प्रतिवर्ती क्रिया"], ["hormone", "हॉर्मोन"]], "videos": [{"id": "2SvKmS99xhM", "channel": "Exphub 9th &10th", "title": "Control and Coordination CLASS 10 Science Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 7, "en": "How do Organisms Reproduce?", "hi": "जीव जनन कैसे करते हैं", "sum": "अलैंगिक और लैंगिक जनन, फूलों वाले पौधों में जनन, मनुष्य का जनन तंत्र और जनन स्वास्थ्य।", "terms": [["fertilisation", "निषेचन"], ["pollination", "परागण"], ["asexual", "अलैंगिक"]], "videos": [{"id": "RxXsUm8pwaA", "channel": "Exphub 9th &10th", "title": "How Do Organisms Reproduce Class 10th Science Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 8, "en": "Heredity", "hi": "आनुवंशिकता", "sum": "मेंडल के मटर के प्रयोग, लक्षण माता-पिता से बच्चों में कैसे आते हैं, और लिंग निर्धारण।", "terms": [["trait", "लक्षण"], ["dominant", "प्रभावी"], ["recessive", "अप्रभावी"], ["gene", "जीन"]], "videos": [{"id": "LE3PUf5ueS4", "channel": "Exphub 9th &10th", "title": "Heredity Class 10th Science Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 9, "en": "Light: Reflection and Refraction", "hi": "प्रकाश: परावर्तन तथा अपवर्तन", "sum": "दर्पण और लेंस से बनने वाले प्रतिबिंब, दर्पण और लेंस सूत्र, अपवर्तनांक और लेंस की क्षमता।", "terms": [["reflection", "परावर्तन"], ["refraction", "अपवर्तन"], ["focal length", "फोकस दूरी"]], "videos": [{"id": "8Rwv2hvdZFo", "channel": "Exphub 9th &10th", "title": "Light Reflection and Refraction CLASS 10 Science Complete Chapter Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 10, "en": "The Human Eye and the Colourful World", "hi": "मानव नेत्र तथा रंगबिरंगा संसार", "sum": "आँख कैसे देखती है, दृष्टि दोष और उनका सुधार, प्रिज़्म से रंगों का बँटना, और आसमान नीला क्यों दिखता है।", "terms": [["dispersion", "विक्षेपण"], ["myopia", "निकट-दृष्टि दोष"], ["scattering", "प्रकीर्णन"]], "videos": [{"id": "VWNxgkOr55Y", "channel": "Exphub 9th &10th", "title": "Human Eye and the Colourful World CLASS 10 Science Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 11, "en": "Electricity", "hi": "विद्युत", "sum": "विद्युत धारा, विभवांतर, ओम का नियम, प्रतिरोधों को श्रेणी और पार्श्व में जोड़ना, ऊष्मीय प्रभाव और विद्युत शक्ति।", "terms": [["current", "विद्युत धारा"], ["resistance", "प्रतिरोध"], ["potential difference", "विभवांतर"]], "videos": [{"id": "J3DvsZfYEfs", "channel": "Exphub 9th &10th", "title": "Electricity CLASS 10 Science Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 12, "en": "Magnetic Effects of Electric Current", "hi": "विद्युत धारा के चुंबकीय प्रभाव", "sum": "चुंबकीय क्षेत्र रेखाएँ, दक्षिण-हस्त अंगुष्ठ नियम, परिनालिका, धारावाही चालक पर बल और घर की वायरिंग।", "terms": [["magnetic field", "चुंबकीय क्षेत्र"], ["solenoid", "परिनालिका"], ["field lines", "क्षेत्र रेखाएँ"]], "videos": [{"id": "5YMxdILh5II", "channel": "Exphub 9th &10th", "title": "Magnetic Effects of Electric Current Class 10th Science Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "10", "sub": "science", "n": 13, "en": "Our Environment", "hi": "हमारा पर्यावरण", "sum": "पारितंत्र, आहार शृंखला और आहार जाल, पोषी स्तर, ओज़ोन परत, और कचरे का प्रबंधन।", "terms": [["ecosystem", "पारितंत्र"], ["food chain", "आहार शृंखला"], ["biodegradable", "जैव निम्नीकरणीय"]], "videos": [{"id": "fKZDHRTbu8Q", "channel": "Exphub 9th &10th", "title": "Our Environment Complete Chapter Class 10 Science Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "maths", "n": 1, "en": "Orienting Yourself: The Use of Coordinates", "hi": "निर्देशांकों का उपयोग", "sum": "समतल पर किसी बिंदु की जगह x और y निर्देशांकों से बताना, अक्ष और चतुर्थांश, और बिंदुओं को ग्राफ़ पर अंकित करना।", "terms": [["coordinates", "निर्देशांक"], ["axis", "अक्ष"], ["quadrant", "चतुर्थांश"], ["origin", "मूल बिंदु"]], "videos": [{"id": "ipNuKF4HYqs", "channel": "B.S SHIKSHA KENDRA", "title": "Orienting Yourself: The Use of Coordinates Class 9 ONE SHOT", "lang": "unknown", "checked": true}]}, {"cls": "9", "sub": "maths", "n": 2, "en": "Introduction to Linear Polynomials", "hi": "रैखिक बहुपदों का परिचय", "sum": "ax + b जैसे व्यंजक, उनका मान निकालना, और ग्राफ़ पर उनका सीधी रेखा के रूप में दिखना।", "terms": [["variable", "चर"], ["linear", "रैखिक"], ["coefficient", "गुणांक"]], "videos": [{"id": "dPUKaG_dky4", "channel": "PW Class 9 - NEEV", "title": "Introductions to Linear Polynomials ONE SHOT Class 9 New Syllabus 2026-27 Uday Sir PW", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "maths", "n": 3, "en": "The World of Numbers", "hi": "संख्याओं की दुनिया", "sum": "परिमेय और अपरिमेय संख्याएँ, वास्तविक संख्याएँ, और उन्हें संख्या रेखा पर दिखाना।", "terms": [["rational", "परिमेय"], ["irrational", "अपरिमेय"], ["number line", "संख्या रेखा"]], "videos": [{"id": "ZonpeKyJPec", "channel": "Mathademics CBSE", "title": "Class 9 Maths Chapter 3 One Shot The World of Numbers Ganita Manjari New NCERT 2026-27", "lang": "unknown", "checked": true}]}, {"cls": "9", "sub": "maths", "n": 4, "en": "Exploring Algebraic Identities", "hi": "बीजीय सर्वसमिकाएँ", "sum": "(a + b)², (a − b)², a² − b² जैसी सर्वसमिकाएँ, उन्हें ज्यामिति से समझना और गुणनखंड में इस्तेमाल करना।", "terms": [["identity", "सर्वसमिका"], ["expansion", "प्रसार"], ["factorisation", "गुणनखंडन"]], "videos": [{"id": "AByogdGjFJ8", "channel": "PW Class 9 - NEEV", "title": "Exploring Algebraic Identities Full Chapter One Shot Class 9 New Syllabus 2026-27 Uday Sir PW", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "maths", "n": 5, "en": "I'm Up and Down, and Round and Round", "hi": "ऊपर-नीचे और गोल-गोल", "sum": "झूले, पहिये जैसी घूमने और ऊपर-नीचे होने वाली चीज़ों के पीछे का गणित: कोण, वृत्त और बार-बार दोहराए जाने वाले पैटर्न।", "terms": [["angle", "कोण"], ["rotation", "घूर्णन"], ["circle", "वृत्त"]], "videos": [{"id": "MpKaoqsG-_k", "channel": "PW Class 9 - NEEV", "title": "I'm Up and Down, and Round and Round ONE SHOT Class 9 Maths Uday Sir PW", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "maths", "n": 6, "en": "Measuring Space: Perimeter and Area", "hi": "परिमाप और क्षेत्रफल", "sum": "आकृतियों का परिमाप और क्षेत्रफल, त्रिभुज और चतुर्भुज के क्षेत्रफल निकालने के तरीके।", "terms": [["perimeter", "परिमाप"], ["area", "क्षेत्रफल"], ["Heron's formula", "हीरोन का सूत्र"]], "videos": [{"id": "iZ7awbcQ_mM", "channel": "PW Class 9 - NEEV", "title": "Measuring Space: Perimeter And Area One Shot Class 9 Maths Uday Bhaiya", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "maths", "n": 7, "en": "The Mathematics of Maybe: Introduction to Probability", "hi": "प्रायिकता का परिचय", "sum": "‘शायद’ का गणित: प्रयोग करके किसी घटना के होने की संभावना को संख्या में बताना।", "terms": [["probability", "प्रायिकता"], ["experiment", "प्रयोग"], ["event", "घटना"]], "videos": [{"id": "Wd0L1vF5Pg0", "channel": "Class 9 Learn With Mansi", "title": "PROBABILITY ONE SHOT Chapter 7 Ganita Manjari Class 9 ABHYAAS", "lang": "unknown", "checked": true}]}, {"cls": "9", "sub": "maths", "n": 8, "en": "Predicting What Comes Next: Exploring Sequences and Progressions", "hi": "अनुक्रम और श्रेढ़ियाँ", "sum": "संख्याओं के पैटर्न पहचानकर अगला पद बताना, अनुक्रम और समांतर श्रेढ़ी की शुरुआत।", "terms": [["sequence", "अनुक्रम"], ["term", "पद"], ["pattern", "पैटर्न"]], "videos": [{"id": "zmjkoLt8ask", "channel": "B.S SHIKSHA KENDRA", "title": "Predicting What Comes Next Sequences & Progressions Class 9 Maths Chapter 8 New NCERT One Shot", "lang": "unknown", "checked": true}]}, {"cls": "9", "sub": "science", "n": 2, "en": "Cell: The Building Block of Life", "hi": "कोशिका: जीवन की इकाई", "sum": "कोशिका की बनावट, कोशिका झिल्ली, केंद्रक और दूसरे कोशिकांग, और पौधे व जंतु कोशिका में अंतर।", "terms": [["cell membrane", "कोशिका झिल्ली"], ["nucleus", "केंद्रक"], ["organelle", "कोशिकांग"]], "videos": [{"id": "StKYyqO8Uvo", "channel": "Exphub 9th &10th", "title": "Cell: The Building Block of Life Complete Chapter CLASS 9th Science Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "science", "n": 3, "en": "Tissues in Action", "hi": "ऊतक", "sum": "एक जैसी कोशिकाओं के समूह यानी ऊतक: पौधों और जंतुओं के ऊतक और वे क्या काम करते हैं।", "terms": [["tissue", "ऊतक"], ["meristematic", "विभज्योतकी"], ["epithelial", "उपकला"]], "videos": [{"id": "w5a41KQyMDg", "channel": "Exphub 9th &10th", "title": "Tissues in Action Class 9th Science New NCERT Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "science", "n": 4, "en": "Describing Motion Around Us", "hi": "गति का वर्णन", "sum": "दूरी और विस्थापन, चाल और वेग, त्वरण, और गति को ग्राफ़ से समझना।", "terms": [["displacement", "विस्थापन"], ["velocity", "वेग"], ["acceleration", "त्वरण"]], "videos": [{"id": "5PUxDlHiqdg", "channel": "Exphub 9th &10th", "title": "Describing Motion Around Us CLASS 9th Science One Shot New NCERT Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "science", "n": 5, "en": "Exploring Mixtures and their Separation", "hi": "मिश्रण और उनका पृथक्करण", "sum": "शुद्ध पदार्थ और मिश्रण, विलयन, निलंबन, कोलॉइड, और मिश्रण के भाग अलग करने की विधियाँ।", "terms": [["mixture", "मिश्रण"], ["solution", "विलयन"], ["distillation", "आसवन"]], "videos": [{"id": "ABkt8_6c9Gg", "channel": "Exphub 9th &10th", "title": "Exploring Mixtures and Their Separation Class 9th Science New NCERT Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "science", "n": 6, "en": "How Forces Affect Motion", "hi": "बल गति को कैसे बदलता है", "sum": "न्यूटन के गति के नियम, जड़त्व और संवेग।", "terms": [["force", "बल"], ["inertia", "जड़त्व"], ["momentum", "संवेग"]], "videos": [{"id": "tRz7Lf1e3hQ", "channel": "Exphub 9th &10th", "title": "How Forces Affect Motion Class 9th Science New NCERT Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "science", "n": 7, "en": "Work, Energy, and Simple Machines", "hi": "कार्य, ऊर्जा और सरल मशीनें", "sum": "कार्य, गतिज और स्थितिज ऊर्जा, शक्ति, और उत्तोलक जैसी सरल मशीनें काम आसान कैसे बनाती हैं।", "terms": [["work", "कार्य"], ["kinetic energy", "गतिज ऊर्जा"], ["lever", "उत्तोलक"]], "videos": [{"id": "nry8W8sTca0", "channel": "Exphub 9th &10th", "title": "Work, Energy and Simple Machines Class 9th Science New NCERT Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "science", "n": 8, "en": "Journey Inside the Atom", "hi": "परमाणु के अंदर की यात्रा", "sum": "इलेक्ट्रॉन, प्रोटॉन, न्यूट्रॉन, परमाणु के मॉडल, इलेक्ट्रॉनिक विन्यास और संयोजकता।", "terms": [["electron", "इलेक्ट्रॉन"], ["nucleus", "नाभिक"], ["valency", "संयोजकता"]], "videos": [{"id": "0UqHoagKXts", "channel": "Exphub 9th &10th", "title": "Journey Inside the Atom Complete Chapter Class 9 Science New NCERT Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "science", "n": 9, "en": "Atomic Foundations of Matter", "hi": "पदार्थ की परमाणु नींव", "sum": "परमाणु और अणु, रासायनिक संयोजन के नियम, परमाणु द्रव्यमान और मोल की अवधारणा।", "terms": [["molecule", "अणु"], ["atomic mass", "परमाणु द्रव्यमान"], ["mole", "मोल"]], "videos": [{"id": "w3Jh3qvvGbI", "channel": "Indori Master", "title": "Atomic Foundations of Matter FULL CHAPTER in One Shot Class 9 Science New NCERT", "lang": "unknown", "checked": true}]}, {"cls": "9", "sub": "science", "n": 10, "en": "Sound Waves: Characteristics and Applications", "hi": "ध्वनि तरंगें", "sum": "ध्वनि कैसे चलती है, आवृत्ति और आयाम, प्रतिध्वनि, और पराध्वनि के उपयोग।", "terms": [["frequency", "आवृत्ति"], ["amplitude", "आयाम"], ["echo", "प्रतिध्वनि"]], "videos": [{"id": "UpXKKEbCByA", "channel": "Exphub 9th &10th", "title": "Sound Waves: Characteristics and Applications Complete Chapter CLASS 9th Science Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "science", "n": 11, "en": "Reproduction: How Life Continues", "hi": "जनन: जीवन कैसे चलता है", "sum": "जीव अपनी संख्या कैसे बढ़ाते हैं: अलैंगिक और लैंगिक जनन के तरीके।", "terms": [["reproduction", "जनन"], ["asexual", "अलैंगिक"], ["fertilisation", "निषेचन"]], "videos": [{"id": "Zln1XtTYJ44", "channel": "Exphub 9th &10th", "title": "Reproduction: How Life Continues Class 9th Science New NCERT Prashant Kirad", "lang": "hinglish", "checked": true}]}, {"cls": "9", "sub": "science", "n": 12, "en": "Patterns in Life: Diversity and Classification", "hi": "जीवन में विविधता और वर्गीकरण", "sum": "इतने सारे जीवों को समूहों में बाँटना: वर्गीकरण क्यों और कैसे, और मुख्य जगत।", "terms": [["classification", "वर्गीकरण"], ["species", "प्रजाति"], ["kingdom", "जगत"]], "videos": [{"id": "aA1JgZOCY9U", "channel": "Astha Suryavanshi | Your Biology Teacher", "title": "Class 9 Patterns in Life: Diversity & Classification ONE SHOT Ch 12 New NCERT", "lang": "unknown", "checked": true}]}, {"cls": "9", "sub": "science", "n": 13, "en": "Earth as a System: Energy, Matter, and Life", "hi": "पृथ्वी एक तंत्र", "sum": "पृथ्वी पर ऊर्जा का प्रवाह, पानी और कार्बन जैसे चक्र, और जीवन इनसे कैसे जुड़ा है।", "terms": [["cycle", "चक्र"], ["atmosphere", "वायुमंडल"], ["ecosystem", "पारितंत्र"]], "videos": [{"id": "rsD_AUaXTQQ", "channel": "Astha Suryavanshi | Your Biology Teacher", "title": "Earth as a System: Energy, Matter, and Life Class 9 Science One Shot New NCERT", "lang": "unknown", "checked": true}]}], "courses": [{"cls": "10", "sub": "science", "id": "PL4BZMEV0Q77jNUlpwx7M_BUNfjfpVpVfX", "channel": "Magnet Brains Hindi Medium", "title": "Class 10 Physics भौतिकी हिंदी Medium Complete Course", "lang": "hi", "checked": true}, {"cls": "10", "sub": "science", "id": "PL4BZMEV0Q77hzjIXvKLa-P9IUPHhwlhx4", "channel": "Magnet Brains Hindi Medium", "title": "Class 10 Chemistry रसायन विज्ञान हिंदी Medium", "lang": "hi", "checked": false}, {"cls": "10", "sub": "science", "id": "PL4BZMEV0Q77g15hU5FceSXQiDVUlIGX8_", "channel": "Magnet Brains Hindi Medium", "title": "Class 10 Biology जीवविज्ञान हिंदी Medium", "lang": "hi", "checked": false}]};
+{
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAN_EMBED = location.protocol.startsWith('http') && !/claude|anthropic/i.test(location.hostname);
+const LANG = {hi:'हिंदी', hinglish:'हिंग्लिश', unknown:'भाषा देखनी है'};
+const SUB = {maths:'गणित', science:'विज्ञान'};
+const ytUrl = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+const thumb = id => `<img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`;
+const KEY = 'padhai-tube-v2';
+let st = {cls:'10', sub:'maths', lang:'all', seen:[], last:null};
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const seen = id => st.seen.includes(id);
+const slug = c => `c${c.cls}-${c.sub}-${c.n}`;
+const byKey = {};
+for (const c of DATA.chapters) byKey[slug(c)] = c;
+const vids = c => c.videos.filter(v => st.lang === 'all' || v.lang === st.lang);
+
+function seg(name, opts) {
+  return `<div class="seg" role="group" data-k="${name}">${opts.map(([v, l]) => `<button data-v="${v}" aria-pressed="${st[name] === v}">${l}</button>`).join('')}</div>`;
+}
+
+function chapterCard(c) {
+  const vs = vids(c), top = vs[0] || c.videos[0];
+  const done = c.videos.filter(v => seen(v.id)).length;
+  return `<a class="card" href="#${slug(c)}">
+    <div class="th"><span class="n">${c.n}</span>${top ? thumb(top.id) : ''}<span class="badge">${vs.length ? vs.length + ' वीडियो' : 'इस भाषा में नहीं'}</span>${done ? '<span class="done">✓ देखा</span>' : ''}</div>
+    <div class="b"><small>कक्षा ${esc(c.cls)} · ${SUB[c.sub]} · अध्याय ${c.n}</small><strong>${esc(c.hi)}</strong><small>${esc(c.en)}</small></div></a>`;
+}
+
+function home() {
+  const cs = DATA.chapters.filter(c => c.cls === st.cls && c.sub === st.sub);
+  const last = st.last && byKey[st.last.ch];
+  const lv = last && last.videos[st.last.v];
+  app.innerHTML = `
+    <div class="hello"><h1>आज क्या पढ़ना है?</h1><p>कक्षा और विषय चुनें, फिर अध्याय पर टैप करें।</p></div>
+    ${lv ? `<a class="cont" href="#${st.last.ch}-${st.last.v + 1}"><div class="th">${thumb(lv.id)}</div><div><small>जहाँ छोड़ा था, वहीं से</small><strong>${esc(last.hi)}</strong><small>कक्षा ${esc(last.cls)} · ${SUB[last.sub]}</small></div></a>` : ''}
+    <div class="pick">${seg('cls', [['9', 'कक्षा 9'], ['10', 'कक्षा 10']])}${seg('sub', [['maths', 'गणित'], ['science', 'विज्ञान']])}${seg('lang', [['all', 'हर भाषा'], ['hi', 'हिंदी'], ['hinglish', 'हिंग्लिश']])}</div>
+    <div class="grid">${cs.map(chapterCard).join('')}</div>`;
+}
+
+function results(q) {
+  const t = q.toLowerCase();
+  const cs = DATA.chapters.filter(c => [c.hi, c.en, c.sum, ...c.terms.flat()].join(' ').toLowerCase().includes(t));
+  app.innerHTML = `<div class="hello"><h1>“${esc(q)}” के नतीजे</h1><p>${cs.length} अध्याय मिले</p></div>
+    ${cs.length ? `<div class="grid">${cs.map(chapterCard).join('')}</div>` : '<p class="empty">कुछ नहीं मिला। हिंदी या अंग्रेज़ी में अध्याय का नाम लिखकर देखें।</p>'}`;
+}
+
+function watch(c, vi) {
+  const list = c.videos;
+  if (!list.length) { app.innerHTML = '<p class="empty">इस अध्याय के लिए अभी वीडियो नहीं है।</p>'; return; }
+  vi = Math.min(Math.max(vi, 0), list.length - 1);
+  const v = list[vi];
+  st.cls = c.cls; st.sub = c.sub; st.last = {ch: slug(c), v: vi}; save();
+  const same = DATA.chapters.filter(x => x.cls === c.cls && x.sub === c.sub);
+  const i = same.indexOf(c), prev = same[i - 1], next = same[i + 1];
+  const course = DATA.courses.filter(p => p.cls === c.cls && p.sub === c.sub);
+  const cover = CAN_EMBED
+    ? `<button class="cover" id="go" aria-label="वीडियो चलाएँ">${thumb(v.id)}<span class="play"></span></button>`
+    : `<a class="cover" href="${ytUrl(v.id)}" target="_blank" rel="noopener" aria-label="YouTube पर देखें">${thumb(v.id)}<span class="play"></span><span class="hint">इस प्रीव्यू में वीडियो YouTube पर खुलेगा। अपनी वेबसाइट पर डालने के बाद यहीं चलेगा।</span></a>`;
+  app.innerHTML = `
+    <nav class="crumbs"><a href="#home">होम</a>›<a href="#home" data-go="${c.cls}|${c.sub}">कक्षा ${esc(c.cls)} ${SUB[c.sub]}</a>›<span>अध्याय ${c.n}</span></nav>
+    <div class="watch">
+      <section>
+        <div class="player" id="player">${cover}</div>
+        <div class="vt">${esc(v.title)}</div>
+        <div class="meta"><span>${esc(v.channel)}</span><span class="tag ${esc(v.lang)}">${esc(LANG[v.lang] || v.lang)}</span></div>
+        <div class="acts">
+          <button class="btn ${seen(v.id) ? 'on' : ''}" id="mark">${seen(v.id) ? '✓ देख लिया' : 'देख लिया, निशान लगाएँ'}</button>
+          <a class="btn" href="${ytUrl(v.id)}" target="_blank" rel="noopener">YouTube पर खोलें ↗</a>
+        </div>
+        ${list.length > 1 ? `<div class="box" style="margin-top:16px"><h3 style="margin-top:0">इसी अध्याय के और वीडियो</h3><div class="more">${list.map((x, k) => `<a class="mini" href="#${slug(c)}-${k + 1}" aria-current="${k === vi}"><div class="th">${thumb(x.id)}${seen(x.id) ? '<span class="done">✓</span>' : ''}</div><div><strong>${esc(x.title)}</strong><small>${esc(x.channel)} · ${esc(LANG[x.lang] || x.lang)}</small></div></a>`).join('')}</div></div>` : ''}
+      </section>
+      <aside class="side">
+        <div class="box">
+          <h2>${esc(c.hi)}</h2>
+          <p class="en">अध्याय ${c.n} · ${esc(c.en)}</p>
+          <h3>इस अध्याय में</h3>
+          <p>${esc(c.sum)}</p>
+          <h3>ज़रूरी शब्द</h3>
+          <ul class="words">${c.terms.map(t => `<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join('')}</ul>
+          <p class="tip">वीडियो में ये अंग्रेज़ी शब्द आएँगे। पहले इनके हिंदी अर्थ देख लें।</p>
+        </div>
+        <div class="nav2">
+          ${prev ? `<a href="#${slug(prev)}"><small>‹ पिछला अध्याय</small>${esc(prev.hi)}</a>` : '<span></span>'}
+          ${next ? `<a class="next" href="#${slug(next)}"><small>अगला अध्याय ›</small>${esc(next.hi)}</a>` : '<span></span>'}
+        </div>
+        ${course.map(p => `<div class="box" style="margin-top:16px"><h3 style="margin-top:0">हिंदी मीडियम पूरा कोर्स</h3><p>${esc(p.title)}</p><p class="tip">${esc(p.channel)} · <a href="https://www.youtube.com/playlist?list=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">प्लेलिस्ट खोलें ↗</a></p></div>`).join('')}
+      </aside>
+    </div>`;
+  const go = document.getElementById('go');
+  if (go) go.addEventListener('click', () => {
+    document.getElementById('player').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+  document.getElementById('mark').addEventListener('click', () => {
+    st.seen = seen(v.id) ? st.seen.filter(x => x !== v.id) : [...st.seen, v.id];
+    save(); watch(c, vi);
+  });
+  scrollTo(0, 0);
+}
+
+function route() {
+  const q = document.getElementById('q').value.trim();
+  const h = location.hash.slice(1);
+  const m = h.match(/^(c(?:9|10)-(?:maths|science)-\d+)(?:-(\d+))?$/);
+  if (m && byKey[m[1]]) return watch(byKey[m[1]], (Number(m[2]) || 1) - 1);
+  if (q) return results(q);
+  home();
+}
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('.seg button');
+  if (b) { st[b.parentElement.dataset.k] = b.dataset.v; save(); home(); return; }
+  const g = e.target.closest('[data-go]');
+  if (g) { [st.cls, st.sub] = g.dataset.go.split('|'); save(); }
+});
+document.getElementById('sf').addEventListener('submit', e => { e.preventDefault(); });
+document.getElementById('q').addEventListener('input', e => {
+  if (location.hash && location.hash !== '#home') history.replaceState(null, '', '#home');
+  route();
+});
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

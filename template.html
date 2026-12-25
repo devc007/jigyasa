@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padhai Tube</title>
+<meta name="claude:search" content="Padhai Tube is a study video app for Class 9 and 10 students who think in Hindi. Students pick class and subject, browse chapter cards, and open a chapter to watch a hand-picked YouTube one-shot video with a Hindi summary and key English words beside it. It looks like a friendly YouTube-style learning app with a player, chapter grid, search and watched ticks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6ff,#0c0f2e);--card:light-dark(#ffffff,#161a45);--ink:light-dark(#171b52,#eef0ff);--muted:light-dark(#545a8c,#aeb3e0);--line:light-dark(#dde2f7,#272c66);--brand:#1b1f5e;--acc:#ffb000;--hi:light-dark(#b93d0b,#ffb27a);--hg:light-dark(#1d4ed8,#9cc0ff);--ok:light-dark(#0f7a3d,#6ee7a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:var(--brand);color:#fff;position:sticky;top:0;z-index:5}
+.top .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font:800 26px/1 "Baloo 2";text-decoration:none;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.logo i{width:30px;height:22px;border-radius:7px;background:var(--acc);display:grid;place-items:center}
+.logo i:after{content:"";border-left:9px solid var(--brand);border-block:6px solid transparent;margin-left:2px}
+.logo b{color:var(--acc)}
+.search{flex:1 1 260px;display:flex}
+.search input{width:100%;min-height:44px;font-size:16px;padding:8px 16px;border-radius:999px;border:0;background:#fff;color:#171b52}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 48px}
+.hello{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.hello h1{font-size:clamp(28px,5vw,42px)}
+.hello p{margin:0;color:var(--muted)}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;padding:6px 16px;min-height:40px;border-radius:999px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--acc);color:#171b52}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--acc);color:#171b52}}
+.cont{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin:0 0 18px;text-decoration:none}
+.cont .th{width:120px;flex:none}
+.cont small{color:var(--muted);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card:hover{border-color:var(--brand)}
+.th{aspect-ratio:16/9;position:relative;background:linear-gradient(135deg,#1b1f5e,#3a3fa8);border-radius:inherit;overflow:hidden;display:grid;place-items:center}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th .n{font:800 44px/1 "Baloo 2";color:#ffffff38}
+.th .badge{position:absolute;left:8px;bottom:8px;background:#000b;color:#fff;font-size:13px;padding:1px 8px;border-radius:6px}
+.th .done{position:absolute;right:8px;top:8px;background:var(--ok);color:#fff;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px}
+:root .th .done{background:#0f7a3d}
+.card .b{padding:10px 12px 14px;display:flex;flex-direction:column;gap:2px}
+.card .b strong{font-size:17px;line-height:1.3}
+.card .b small{color:var(--muted);font-size:14px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px;color:var(--muted);margin:0 0 12px}
+.crumbs a{text-decoration:none;font-weight:600;color:var(--ink)}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start}
+@media(max-width:900px){.watch{grid-template-columns:minmax(0,1fr)}}
+.player{aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;position:relative}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .cover{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:linear-gradient(135deg,#1b1f5e,#3a3fa8);display:grid;place-items:center;color:#fff;text-decoration:none}
+.player .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.play{position:relative;width:76px;height:76px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 6px 24px #0006}
+.play:after{content:"";border-left:24px solid #171b52;border-block:15px solid transparent;margin-left:6px}
+.cover .hint{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,#000c);font-size:14px;text-align:start}
+.vt{font:700 20px/1.3 Mukta;margin:12px 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--muted);font-size:15px}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:0 10px;border:1px solid currentColor}
+.tag.hi{color:var(--hi)}.tag.hinglish{color:var(--hg)}.tag.unknown{color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.on{background:#0f7a3d;color:#fff;border-color:#0f7a3d}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 16px}
+.box h2{font-size:26px}
+.box .en{color:var(--muted);margin:2px 0 10px;font-size:15px}
+.box h3{font-size:19px;margin:14px 0 8px}
+.box p{margin:0}
+.words{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.words li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:6px 10px;border-radius:10px;background:var(--bg)}
+.words b{font-weight:700}
+.side{display:flex;flex-direction:column}
+.more{display:flex;flex-direction:column;gap:10px}
+.mini{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;text-decoration:none;padding:4px;border-radius:12px}
+.mini[aria-current=true]{background:var(--bg);outline:2px solid var(--acc)}
+.mini .th{border-radius:10px}
+.mini strong{font-size:15px;line-height:1.3;display:block}
+.mini small{color:var(--muted);font-size:13px}
+.nav2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav2 a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none}
+.nav2 small{display:block;color:var(--muted)}
+.nav2 .next{text-align:end}
+.tip{font-size:14px;color:var(--muted);margin:10px 0 0}
+footer{max-width:1240px;margin:0 auto;padding:16px 16px 32px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:0 0 6px;max-width:85ch}
+@media(prefers-reduced-motion:no-preference){.card,.seg button{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <a class="logo" href="#home"><i></i><span>पढ़ाई <b>ट्यूब</b></span></a>
+  <form class="search" role="search" id="sf"><input id="q" type="search" placeholder="अध्याय या शब्द खोजें: प्रकाश, Light, त्रिभुज…" aria-label="खोजें"></form>
+</div></div>
+<main id="app"><p>लोड हो रहा है…</p></main>
+<footer>
+  <p>वीडियो YouTube के अपने प्लेयर में चलते हैं। हम कोई वीडियो कॉपी नहीं करते, सिर्फ़ हर अध्याय के लिए अच्छे वीडियो चुनते हैं।</p>
+  <p>भाषा का टैग चैनल और वीडियो के नाम से लगाया गया अनुमान है। सार अध्याय के विषय से लिखा गया है। कक्षा 9 के अध्याय 2026-27 की नई NCERT किताबों (गणित मंजरी, Exploration) से हैं।</p>
+</footer>
+<script>
+const DATA = /*DATA*/null;
+{
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAN_EMBED = location.protocol.startsWith('http') && !/claude|anthropic/i.test(location.hostname);
+const LANG = {hi:'हिंदी', hinglish:'हिंग्लिश', unknown:'भाषा देखनी है'};
+const SUB = {maths:'गणित', science:'विज्ञान'};
+const ytUrl = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+const thumb = id => `<img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`;
+const KEY = 'padhai-tube-v2';
+let st = {cls:'10', sub:'maths', lang:'all', seen:[], last:null};
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const seen = id => st.seen.includes(id);
+const slug = c => `c${c.cls}-${c.sub}-${c.n}`;
+const byKey = {};
+for (const c of DATA.chapters) byKey[slug(c)] = c;
+const vids = c => c.videos.filter(v => st.lang === 'all' || v.lang === st.lang);
+
+function seg(name, opts) {
+  return `<div class="seg" role="group" data-k="${name}">${opts.map(([v, l]) => `<button data-v="${v}" aria-pressed="${st[name] === v}">${l}</button>`).join('')}</div>`;
+}
+
+function chapterCard(c) {
+  const vs = vids(c), top = vs[0] || c.videos[0];
+  const done = c.videos.filter(v => seen(v.id)).length;
+  return `<a class="card" href="#${slug(c)}">
+    <div class="th"><span class="n">${c.n}</span>${top ? thumb(top.id) : ''}<span class="badge">${vs.length ? vs.length + ' वीडियो' : 'इस भाषा में नहीं'}</span>${done ? '<span class="done">✓ देखा</span>' : ''}</div>
+    <div class="b"><small>कक्षा ${esc(c.cls)} · ${SUB[c.sub]} · अध्याय ${c.n}</small><strong>${esc(c.hi)}</strong><small>${esc(c.en)}</small></div></a>`;
+}
+
+function home() {
+  const cs = DATA.chapters.filter(c => c.cls === st.cls && c.sub === st.sub);
+  const last = st.last && byKey[st.last.ch];
+  const lv = last && last.videos[st.last.v];
+  app.innerHTML = `
+    <div class="hello"><h1>आज क्या पढ़ना है?</h1><p>कक्षा और विषय चुनें, फिर अध्याय पर टैप करें।</p></div>
+    ${lv ? `<a class="cont" href="#${st.last.ch}-${st.last.v + 1}"><div class="th">${thumb(lv.id)}</div><div><small>जहाँ छोड़ा था, वहीं से</small><strong>${esc(last.hi)}</strong><small>कक्षा ${esc(last.cls)} · ${SUB[last.sub]}</small></div></a>` : ''}
+    <div class="pick">${seg('cls', [['9', 'कक्षा 9'], ['10', 'कक्षा 10']])}${seg('sub', [['maths', 'गणित'], ['science', 'विज्ञान']])}${seg('lang', [['all', 'हर भाषा'], ['hi', 'हिंदी'], ['hinglish', 'हिंग्लिश']])}</div>
+    <div class="grid">${cs.map(chapterCard).join('')}</div>`;
+}
+
+function results(q) {
+  const t = q.toLowerCase();
+  const cs = DATA.chapters.filter(c => [c.hi, c.en, c.sum, ...c.terms.flat()].join(' ').toLowerCase().includes(t));
+  app.innerHTML = `<div class="hello"><h1>“${esc(q)}” के नतीजे</h1><p>${cs.length} अध्याय मिले</p></div>
+    ${cs.length ? `<div class="grid">${cs.map(chapterCard).join('')}</div>` : '<p class="empty">कुछ नहीं मिला। हिंदी या अंग्रेज़ी में अध्याय का नाम लिखकर देखें।</p>'}`;
+}
+
+function watch(c, vi) {
+  const list = c.videos;
+  if (!list.length) { app.innerHTML = '<p class="empty">इस अध्याय के लिए अभी वीडियो नहीं है।</p>'; return; }
+  vi = Math.min(Math.max(vi, 0), list.length - 1);
+  const v = list[vi];
+  st.cls = c.cls; st.sub = c.sub; st.last = {ch: slug(c), v: vi}; save();
+  const same = DATA.chapters.filter(x => x.cls === c.cls && x.sub === c.sub);
+  const i = same.indexOf(c), prev = same[i - 1], next = same[i + 1];
+  const course = DATA.courses.filter(p => p.cls === c.cls && p.sub === c.sub);
+  const cover = CAN_EMBED
+    ? `<button class="cover" id="go" aria-label="वीडियो चलाएँ">${thumb(v.id)}<span class="play"></span></button>`
+    : `<a class="cover" href="${ytUrl(v.id)}" target="_blank" rel="noopener" aria-label="YouTube पर देखें">${thumb(v.id)}<span class="play"></span><span class="hint">इस प्रीव्यू में वीडियो YouTube पर खुलेगा। अपनी वेबसाइट पर डालने के बाद यहीं चलेगा।</span></a>`;
+  app.innerHTML = `
+    <nav class="crumbs"><a href="#home">होम</a>›<a href="#home" data-go="${c.cls}|${c.sub}">कक्षा ${esc(c.cls)} ${SUB[c.sub]}</a>›<span>अध्याय ${c.n}</span></nav>
+    <div class="watch">
+      <section>
+        <div class="player" id="player">${cover}</div>
+        <div class="vt">${esc(v.title)}</div>
+        <div class="meta"><span>${esc(v.channel)}</span><span class="tag ${esc(v.lang)}">${esc(LANG[v.lang] || v.lang)}</span></div>
+        <div class="acts">
+          <button class="btn ${seen(v.id) ? 'on' : ''}" id="mark">${seen(v.id) ? '✓ देख लिया' : 'देख लिया, निशान लगाएँ'}</button>
+          <a class="btn" href="${ytUrl(v.id)}" target="_blank" rel="noopener">YouTube पर खोलें ↗</a>
+        </div>
+        ${list.length > 1 ? `<div class="box" style="margin-top:16px"><h3 style="margin-top:0">इसी अध्याय के और वीडियो</h3><div class="more">${list.map((x, k) => `<a class="mini" href="#${slug(c)}-${k + 1}" aria-current="${k === vi}"><div class="th">${thumb(x.id)}${seen(x.id) ? '<span class="done">✓</span>' : ''}</div><div><strong>${esc(x.title)}</strong><small>${esc(x.channel)} · ${esc(LANG[x.lang] || x.lang)}</small></div></a>`).join('')}</div></div>` : ''}
+      </section>
+      <aside class="side">
+        <div class="box">
+          <h2>${esc(c.hi)}</h2>
+          <p class="en">अध्याय ${c.n} · ${esc(c.en)}</p>
+          <h3>इस अध्याय में</h3>
+          <p>${esc(c.sum)}</p>
+          <h3>ज़रूरी शब्द</h3>
+          <ul class="words">${c.terms.map(t => `<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join('')}</ul>
+          <p class="tip">वीडियो में ये अंग्रेज़ी शब्द आएँगे। पहले इनके हिंदी अर्थ देख लें।</p>
+        </div>
+        <div class="nav2">
+          ${prev ? `<a href="#${slug(prev)}"><small>‹ पिछला अध्याय</small>${esc(prev.hi)}</a>` : '<span></span>'}
+          ${next ? `<a class="next" href="#${slug(next)}"><small>अगला अध्याय ›</small>${esc(next.hi)}</a>` : '<span></span>'}
+        </div>
+        ${course.map(p => `<div class="box" style="margin-top:16px"><h3 style="margin-top:0">हिंदी मीडियम पूरा कोर्स</h3><p>${esc(p.title)}</p><p class="tip">${esc(p.channel)} · <a href="https://www.youtube.com/playlist?list=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">प्लेलिस्ट खोलें ↗</a></p></div>`).join('')}
+      </aside>
+    </div>`;
+  const go = document.getElementById('go');
+  if (go) go.addEventListener('click', () => {
+    document.getElementById('player').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+  document.getElementById('mark').addEventListener('click', () => {
+    st.seen = seen(v.id) ? st.seen.filter(x => x !== v.id) : [...st.seen, v.id];
+    save(); watch(c, vi);
+  });
+  scrollTo(0, 0);
+}
+
+function route() {
+  const q = document.getElementById('q').value.trim();
+  const h = location.hash.slice(1);
+  const m = h.match(/^(c(?:9|10)-(?:maths|science)-\d+)(?:-(\d+))?$/);
+  if (m && byKey[m[1]]) return watch(byKey[m[1]], (Number(m[2]) || 1) - 1);
+  if (q) return results(q);
+  home();
+}
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('.seg button');
+  if (b) { st[b.parentElement.dataset.k] = b.dataset.v; save(); home(); return; }
+  const g = e.target.closest('[data-go]');
+  if (g) { [st.cls, st.sub] = g.dataset.go.split('|'); save(); }
+});
+document.getElementById('sf').addEventListener('submit', e => { e.preventDefault(); });
+document.getElementById('q').addEventListener('input', e => {
+  if (location.hash && location.hash !== '#home') history.replaceState(null, '', '#home');
+  route();
+});
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

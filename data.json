@@ -1,0 +1,1560 @@
+{
+ "chapters": [
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 1,
+   "en": "Real Numbers",
+   "hi": "वास्तविक संख्याएँ",
+   "sum": "हर संख्या को अभाज्य गुणनखंडों में तोड़ना (अंकगणित की आधारभूत प्रमेय), HCF और LCM निकालना, और √2 जैसी संख्याएँ अपरिमेय क्यों हैं, यह साबित करना।",
+   "terms": [
+    [
+     "prime factorisation",
+     "अभाज्य गुणनखंडन"
+    ],
+    [
+     "irrational number",
+     "अपरिमेय संख्या"
+    ],
+    [
+     "HCF",
+     "महत्तम समापवर्तक"
+    ],
+    [
+     "LCM",
+     "लघुत्तम समापवर्त्य"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "MefNFO0b5AQ",
+     "channel": "CARB ACADEMY",
+     "title": "Class 10th maths Chapter 1 वास्तविक संख्या Real Number Hindi medium One shot",
+     "lang": "hi",
+     "checked": true
+    },
+    {
+     "id": "NvuiwEkGPkI",
+     "channel": "Vedantu- CBSE Topper",
+     "title": "Real Numbers in One-Shot CBSE Class 10 Maths Chapter 1",
+     "lang": "hinglish",
+     "checked": true
+    },
+    {
+     "id": "MX1iSpb4tRE",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Real Numbers ONE SHOT Class 10 Maths Chapter 1",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 2,
+   "en": "Polynomials",
+   "hi": "बहुपद",
+   "sum": "बहुपद के शून्यक क्या होते हैं, ग्राफ़ पर वे कहाँ दिखते हैं, और द्विघात बहुपद के शून्यकों और गुणांकों के बीच का संबंध।",
+   "terms": [
+    [
+     "zero of a polynomial",
+     "बहुपद का शून्यक"
+    ],
+    [
+     "quadratic",
+     "द्विघात"
+    ],
+    [
+     "coefficient",
+     "गुणांक"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "kiegUjhq8Ao",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Polynomials ONE SHOT Class 10 Maths Chapter 2",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 3,
+   "en": "Pair of Linear Equations in Two Variables",
+   "hi": "दो चरों वाले रैखिक समीकरणों का युग्म",
+   "sum": "दो समीकरणों को साथ में हल करना: ग्राफ़ से, प्रतिस्थापन विधि से और विलोपन विधि से, और शब्द-प्रश्नों को समीकरण में बदलना।",
+   "terms": [
+    [
+     "substitution",
+     "प्रतिस्थापन"
+    ],
+    [
+     "elimination",
+     "विलोपन"
+    ],
+    [
+     "consistent",
+     "संगत"
+    ],
+    [
+     "variable",
+     "चर"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "uz1yjvlu-RU",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Pair Of Linear Equations In Two Variables ONE SHOT Class 10 Maths Chapter 3",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 4,
+   "en": "Quadratic Equations",
+   "hi": "द्विघात समीकरण",
+   "sum": "ax² + bx + c = 0 जैसे समीकरणों को गुणनखंड से और द्विघात सूत्र से हल करना, और विविक्तकर से मूलों की प्रकृति जानना।",
+   "terms": [
+    [
+     "roots",
+     "मूल"
+    ],
+    [
+     "discriminant",
+     "विविक्तकर"
+    ],
+    [
+     "quadratic formula",
+     "द्विघात सूत्र"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "beHz_hYFGzY",
+     "channel": "Magnet Brains Hindi Medium",
+     "title": "Class 10 Maths Hindi Medium Chapter 4 Quadratic Equation Full Chapter Explanation",
+     "lang": "hi",
+     "checked": true
+    },
+    {
+     "id": "YzZb6D2-BjQ",
+     "channel": "GYAANI KEEDA",
+     "title": "Quadratic Equations Complete Chapter 4 One Shot",
+     "lang": "hinglish",
+     "checked": true
+    },
+    {
+     "id": "hayFtYnAB-Q",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Quadratic Equations ONE SHOT Class 10 Maths Chapter 4",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 5,
+   "en": "Arithmetic Progressions",
+   "hi": "समांतर श्रेढ़ी",
+   "sum": "ऐसे क्रम जिनमें हर बार एक ही संख्या जुड़ती है: n वाँ पद और पहले n पदों का योग निकालना।",
+   "terms": [
+    [
+     "common difference",
+     "सार्व अंतर"
+    ],
+    [
+     "nth term",
+     "n वाँ पद"
+    ],
+    [
+     "sum",
+     "योग"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "vsGPaLIAW10",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Arithmetic Progressions ONE SHOT Class 10 Maths Chapter 5",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 6,
+   "en": "Triangles",
+   "hi": "त्रिभुज",
+   "sum": "समरूप त्रिभुज, आधारभूत समानुपातिकता प्रमेय (थेल्स प्रमेय), और दो त्रिभुज समरूप हैं यह पहचानने की कसौटियाँ।",
+   "terms": [
+    [
+     "similar",
+     "समरूप"
+    ],
+    [
+     "proportional",
+     "समानुपाती"
+    ],
+    [
+     "criterion",
+     "कसौटी"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "sUWuC-hF4IQ",
+     "channel": "Disha Online Classes",
+     "title": "त्रिभुज क्लास 10 one shot by Sanjay Sir",
+     "lang": "hi",
+     "checked": true
+    },
+    {
+     "id": "nxo1ItY3oTo",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Triangles ONE SHOT Class 10 Maths Chapter 6",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 7,
+   "en": "Coordinate Geometry",
+   "hi": "निर्देशांक ज्यामिति",
+   "sum": "दो बिंदुओं के बीच की दूरी (दूरी सूत्र) और किसी रेखाखंड को दिए अनुपात में बाँटने वाला बिंदु (विभाजन सूत्र)।",
+   "terms": [
+    [
+     "distance formula",
+     "दूरी सूत्र"
+    ],
+    [
+     "section formula",
+     "विभाजन सूत्र"
+    ],
+    [
+     "origin",
+     "मूल बिंदु"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "TXDyGK_GdNM",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Coordinate Geometry ONE SHOT Class 10 Maths Chapter 7",
+     "lang": "hinglish",
+     "checked": true
+    },
+    {
+     "id": "9Us5-Q0V_C4",
+     "channel": "Physics Wallah Foundation",
+     "title": "Complete Coordinate Geometry in One Video by Ritik Sir Chapter 7",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 8,
+   "en": "Introduction to Trigonometry",
+   "hi": "त्रिकोणमिति का परिचय",
+   "sum": "समकोण त्रिभुज में sin, cos, tan जैसे अनुपात, 0°, 30°, 45°, 60°, 90° के मान, और मुख्य सर्वसमिकाएँ।",
+   "terms": [
+    [
+     "ratio",
+     "अनुपात"
+    ],
+    [
+     "hypotenuse",
+     "कर्ण"
+    ],
+    [
+     "identity",
+     "सर्वसमिका"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "wdaBwIv7Jso",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Trigonometry ONE SHOT Class 10 Maths Chapter 8",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 9,
+   "en": "Some Applications of Trigonometry",
+   "hi": "त्रिकोणमिति के कुछ अनुप्रयोग",
+   "sum": "त्रिकोणमिति से मीनार, पेड़ या इमारत की ऊँचाई और दूरी निकालना, उन्नयन और अवनमन कोण की मदद से।",
+   "terms": [
+    [
+     "angle of elevation",
+     "उन्नयन कोण"
+    ],
+    [
+     "angle of depression",
+     "अवनमन कोण"
+    ],
+    [
+     "line of sight",
+     "दृष्टि रेखा"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "zcPfOq7Ert4",
+     "channel": "Physics Wallah Foundation",
+     "title": "SOME APPLICATIONS OF TRIGONOMETRY in 1 Shot FULL CHAPTER (Theory + PYQs)",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 10,
+   "en": "Circles",
+   "hi": "वृत्त",
+   "sum": "वृत्त की स्पर्श रेखा: वह त्रिज्या पर लंब होती है, और बाहर के एक बिंदु से खींची गई दोनों स्पर्श रेखाएँ बराबर होती हैं।",
+   "terms": [
+    [
+     "tangent",
+     "स्पर्श रेखा"
+    ],
+    [
+     "radius",
+     "त्रिज्या"
+    ],
+    [
+     "secant",
+     "छेदक रेखा"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "dazX40Ct7J0",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Circles One Shot Class 10 Maths Chapter 10",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 11,
+   "en": "Areas Related to Circles",
+   "hi": "वृत्तों से संबंधित क्षेत्रफल",
+   "sum": "वृत्त के टुकड़ों का क्षेत्रफल: त्रिज्यखंड (पिज़्ज़ा के स्लाइस जैसा) और वृत्तखंड, और चाप की लंबाई।",
+   "terms": [
+    [
+     "sector",
+     "त्रिज्यखंड"
+    ],
+    [
+     "segment",
+     "वृत्तखंड"
+    ],
+    [
+     "arc",
+     "चाप"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "usf6lf_3DnU",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Areas Related to Circles One Shot Class 10 Maths Chapter 11",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 12,
+   "en": "Surface Areas and Volumes",
+   "hi": "पृष्ठीय क्षेत्रफल और आयतन",
+   "sum": "बेलन, शंकु, गोला जैसी आकृतियों को जोड़कर बनी चीज़ों का पृष्ठीय क्षेत्रफल और आयतन निकालना।",
+   "terms": [
+    [
+     "cylinder",
+     "बेलन"
+    ],
+    [
+     "cone",
+     "शंकु"
+    ],
+    [
+     "hemisphere",
+     "अर्धगोला"
+    ],
+    [
+     "volume",
+     "आयतन"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "9-__HOYREi8",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Surface Areas and Volumes One Shot Class 10 Maths Chapter 12",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 13,
+   "en": "Statistics",
+   "hi": "सांख्यिकी",
+   "sum": "वर्गीकृत आँकड़ों का माध्य, माध्यक और बहुलक निकालना।",
+   "terms": [
+    [
+     "mean",
+     "माध्य"
+    ],
+    [
+     "median",
+     "माध्यक"
+    ],
+    [
+     "mode",
+     "बहुलक"
+    ],
+    [
+     "class interval",
+     "वर्ग अंतराल"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "BPRM1J8QCb8",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Statistics One Shot Class 10 Maths Chapter 13",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "maths",
+   "n": 14,
+   "en": "Probability",
+   "hi": "प्रायिकता",
+   "sum": "किसी घटना के होने की संभावना को संख्या में बताना: सिक्का, पासा और ताश के सवाल।",
+   "terms": [
+    [
+     "event",
+     "घटना"
+    ],
+    [
+     "outcome",
+     "परिणाम"
+    ],
+    [
+     "equally likely",
+     "समप्रायिक"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "u1A7OvCJgIM",
+     "channel": "Ritik Mishra - 9th & 10th",
+     "title": "Probability One Shot Class 10 Maths Chapter 14",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 1,
+   "en": "Chemical Reactions and Equations",
+   "hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+   "sum": "रासायनिक समीकरण लिखना और संतुलित करना, अभिक्रियाओं के प्रकार (संयोजन, वियोजन, विस्थापन, रेडॉक्स), संक्षारण और विकृतगंधिता।",
+   "terms": [
+    [
+     "reactant",
+     "अभिकारक"
+    ],
+    [
+     "product",
+     "उत्पाद"
+    ],
+    [
+     "oxidation",
+     "ऑक्सीकरण"
+    ],
+    [
+     "corrosion",
+     "संक्षारण"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "gQ-X9wV8TXQ",
+     "channel": "Exphub 9th &10th",
+     "title": "Chemical Reactions and Equations CLASS 10 Science Complete Chapter Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 2,
+   "en": "Acids, Bases and Salts",
+   "hi": "अम्ल, क्षारक एवं लवण",
+   "sum": "सूचकों से अम्ल और क्षारक पहचानना, pH स्केल, उदासीनीकरण, और बेकिंग सोडा, धोने का सोडा, ब्लीचिंग पाउडर जैसे रोज़ के लवण।",
+   "terms": [
+    [
+     "indicator",
+     "सूचक"
+    ],
+    [
+     "neutralisation",
+     "उदासीनीकरण"
+    ],
+    [
+     "salt",
+     "लवण"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "qKl4mieovu0",
+     "channel": "Exphub 9th &10th",
+     "title": "Acids Bases and Salts CLASS 10 Science Complete Chapter Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 3,
+   "en": "Metals and Non-metals",
+   "hi": "धातु एवं अधातु",
+   "sum": "धातुओं और अधातुओं के गुण, सक्रियता श्रेणी, आयनिक यौगिक, अयस्क से धातु निकालना और संक्षारण से बचाव।",
+   "terms": [
+    [
+     "reactivity series",
+     "सक्रियता श्रेणी"
+    ],
+    [
+     "ore",
+     "अयस्क"
+    ],
+    [
+     "alloy",
+     "मिश्रधातु"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "YV1BFWi-AWY",
+     "channel": "Exphub 9th &10th",
+     "title": "Metals and Non Metals CLASS 10 Science Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 4,
+   "en": "Carbon and its Compounds",
+   "hi": "कार्बन एवं उसके यौगिक",
+   "sum": "सहसंयोजी आबंध, कार्बन की शृंखला बनाने की क्षमता, समजातीय श्रेणी, एथेनॉल, एथेनॉइक अम्ल, साबुन और अपमार्जक।",
+   "terms": [
+    [
+     "covalent bond",
+     "सहसंयोजी आबंध"
+    ],
+    [
+     "hydrocarbon",
+     "हाइड्रोकार्बन"
+    ],
+    [
+     "functional group",
+     "प्रकार्यात्मक समूह"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "mb3csoFqLGs",
+     "channel": "Exphub 9th &10th",
+     "title": "Carbon and its Compounds Class 10th Science One Shot Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 5,
+   "en": "Life Processes",
+   "hi": "जैव प्रक्रम",
+   "sum": "शरीर को ज़िंदा रखने वाले काम: पोषण, श्वसन, पौधों और जंतुओं में परिवहन, और उत्सर्जन।",
+   "terms": [
+    [
+     "photosynthesis",
+     "प्रकाश संश्लेषण"
+    ],
+    [
+     "respiration",
+     "श्वसन"
+    ],
+    [
+     "excretion",
+     "उत्सर्जन"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "2anxgj0TUgQ",
+     "channel": "Exphub 9th &10th",
+     "title": "Life Processes Complete Chapter CLASS 10 Science Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 6,
+   "en": "Control and Coordination",
+   "hi": "नियंत्रण एवं समन्वय",
+   "sum": "तंत्रिका तंत्र, प्रतिवर्ती क्रिया, मस्तिष्क के भाग, पौधों के हॉर्मोन और मनुष्य की अंतःस्रावी ग्रंथियाँ।",
+   "terms": [
+    [
+     "neuron",
+     "तंत्रिका कोशिका"
+    ],
+    [
+     "reflex action",
+     "प्रतिवर्ती क्रिया"
+    ],
+    [
+     "hormone",
+     "हॉर्मोन"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "2SvKmS99xhM",
+     "channel": "Exphub 9th &10th",
+     "title": "Control and Coordination CLASS 10 Science Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 7,
+   "en": "How do Organisms Reproduce?",
+   "hi": "जीव जनन कैसे करते हैं",
+   "sum": "अलैंगिक और लैंगिक जनन, फूलों वाले पौधों में जनन, मनुष्य का जनन तंत्र और जनन स्वास्थ्य।",
+   "terms": [
+    [
+     "fertilisation",
+     "निषेचन"
+    ],
+    [
+     "pollination",
+     "परागण"
+    ],
+    [
+     "asexual",
+     "अलैंगिक"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "RxXsUm8pwaA",
+     "channel": "Exphub 9th &10th",
+     "title": "How Do Organisms Reproduce Class 10th Science Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 8,
+   "en": "Heredity",
+   "hi": "आनुवंशिकता",
+   "sum": "मेंडल के मटर के प्रयोग, लक्षण माता-पिता से बच्चों में कैसे आते हैं, और लिंग निर्धारण।",
+   "terms": [
+    [
+     "trait",
+     "लक्षण"
+    ],
+    [
+     "dominant",
+     "प्रभावी"
+    ],
+    [
+     "recessive",
+     "अप्रभावी"
+    ],
+    [
+     "gene",
+     "जीन"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "LE3PUf5ueS4",
+     "channel": "Exphub 9th &10th",
+     "title": "Heredity Class 10th Science Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 9,
+   "en": "Light: Reflection and Refraction",
+   "hi": "प्रकाश: परावर्तन तथा अपवर्तन",
+   "sum": "दर्पण और लेंस से बनने वाले प्रतिबिंब, दर्पण और लेंस सूत्र, अपवर्तनांक और लेंस की क्षमता।",
+   "terms": [
+    [
+     "reflection",
+     "परावर्तन"
+    ],
+    [
+     "refraction",
+     "अपवर्तन"
+    ],
+    [
+     "focal length",
+     "फोकस दूरी"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "8Rwv2hvdZFo",
+     "channel": "Exphub 9th &10th",
+     "title": "Light Reflection and Refraction CLASS 10 Science Complete Chapter Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 10,
+   "en": "The Human Eye and the Colourful World",
+   "hi": "मानव नेत्र तथा रंगबिरंगा संसार",
+   "sum": "आँख कैसे देखती है, दृष्टि दोष और उनका सुधार, प्रिज़्म से रंगों का बँटना, और आसमान नीला क्यों दिखता है।",
+   "terms": [
+    [
+     "dispersion",
+     "विक्षेपण"
+    ],
+    [
+     "myopia",
+     "निकट-दृष्टि दोष"
+    ],
+    [
+     "scattering",
+     "प्रकीर्णन"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "VWNxgkOr55Y",
+     "channel": "Exphub 9th &10th",
+     "title": "Human Eye and the Colourful World CLASS 10 Science Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 11,
+   "en": "Electricity",
+   "hi": "विद्युत",
+   "sum": "विद्युत धारा, विभवांतर, ओम का नियम, प्रतिरोधों को श्रेणी और पार्श्व में जोड़ना, ऊष्मीय प्रभाव और विद्युत शक्ति।",
+   "terms": [
+    [
+     "current",
+     "विद्युत धारा"
+    ],
+    [
+     "resistance",
+     "प्रतिरोध"
+    ],
+    [
+     "potential difference",
+     "विभवांतर"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "J3DvsZfYEfs",
+     "channel": "Exphub 9th &10th",
+     "title": "Electricity CLASS 10 Science Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 12,
+   "en": "Magnetic Effects of Electric Current",
+   "hi": "विद्युत धारा के चुंबकीय प्रभाव",
+   "sum": "चुंबकीय क्षेत्र रेखाएँ, दक्षिण-हस्त अंगुष्ठ नियम, परिनालिका, धारावाही चालक पर बल और घर की वायरिंग।",
+   "terms": [
+    [
+     "magnetic field",
+     "चुंबकीय क्षेत्र"
+    ],
+    [
+     "solenoid",
+     "परिनालिका"
+    ],
+    [
+     "field lines",
+     "क्षेत्र रेखाएँ"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "5YMxdILh5II",
+     "channel": "Exphub 9th &10th",
+     "title": "Magnetic Effects of Electric Current Class 10th Science Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "n": 13,
+   "en": "Our Environment",
+   "hi": "हमारा पर्यावरण",
+   "sum": "पारितंत्र, आहार शृंखला और आहार जाल, पोषी स्तर, ओज़ोन परत, और कचरे का प्रबंधन।",
+   "terms": [
+    [
+     "ecosystem",
+     "पारितंत्र"
+    ],
+    [
+     "food chain",
+     "आहार शृंखला"
+    ],
+    [
+     "biodegradable",
+     "जैव निम्नीकरणीय"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "fKZDHRTbu8Q",
+     "channel": "Exphub 9th &10th",
+     "title": "Our Environment Complete Chapter Class 10 Science Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "maths",
+   "n": 1,
+   "en": "Orienting Yourself: The Use of Coordinates",
+   "hi": "निर्देशांकों का उपयोग",
+   "sum": "समतल पर किसी बिंदु की जगह x और y निर्देशांकों से बताना, अक्ष और चतुर्थांश, और बिंदुओं को ग्राफ़ पर अंकित करना।",
+   "terms": [
+    [
+     "coordinates",
+     "निर्देशांक"
+    ],
+    [
+     "axis",
+     "अक्ष"
+    ],
+    [
+     "quadrant",
+     "चतुर्थांश"
+    ],
+    [
+     "origin",
+     "मूल बिंदु"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "ipNuKF4HYqs",
+     "channel": "B.S SHIKSHA KENDRA",
+     "title": "Orienting Yourself: The Use of Coordinates Class 9 ONE SHOT",
+     "lang": "unknown",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "maths",
+   "n": 2,
+   "en": "Introduction to Linear Polynomials",
+   "hi": "रैखिक बहुपदों का परिचय",
+   "sum": "ax + b जैसे व्यंजक, उनका मान निकालना, और ग्राफ़ पर उनका सीधी रेखा के रूप में दिखना।",
+   "terms": [
+    [
+     "variable",
+     "चर"
+    ],
+    [
+     "linear",
+     "रैखिक"
+    ],
+    [
+     "coefficient",
+     "गुणांक"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "dPUKaG_dky4",
+     "channel": "PW Class 9 - NEEV",
+     "title": "Introductions to Linear Polynomials ONE SHOT Class 9 New Syllabus 2026-27 Uday Sir PW",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "maths",
+   "n": 3,
+   "en": "The World of Numbers",
+   "hi": "संख्याओं की दुनिया",
+   "sum": "परिमेय और अपरिमेय संख्याएँ, वास्तविक संख्याएँ, और उन्हें संख्या रेखा पर दिखाना।",
+   "terms": [
+    [
+     "rational",
+     "परिमेय"
+    ],
+    [
+     "irrational",
+     "अपरिमेय"
+    ],
+    [
+     "number line",
+     "संख्या रेखा"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "ZonpeKyJPec",
+     "channel": "Mathademics CBSE",
+     "title": "Class 9 Maths Chapter 3 One Shot The World of Numbers Ganita Manjari New NCERT 2026-27",
+     "lang": "unknown",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "maths",
+   "n": 4,
+   "en": "Exploring Algebraic Identities",
+   "hi": "बीजीय सर्वसमिकाएँ",
+   "sum": "(a + b)², (a − b)², a² − b² जैसी सर्वसमिकाएँ, उन्हें ज्यामिति से समझना और गुणनखंड में इस्तेमाल करना।",
+   "terms": [
+    [
+     "identity",
+     "सर्वसमिका"
+    ],
+    [
+     "expansion",
+     "प्रसार"
+    ],
+    [
+     "factorisation",
+     "गुणनखंडन"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "AByogdGjFJ8",
+     "channel": "PW Class 9 - NEEV",
+     "title": "Exploring Algebraic Identities Full Chapter One Shot Class 9 New Syllabus 2026-27 Uday Sir PW",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "maths",
+   "n": 5,
+   "en": "I'm Up and Down, and Round and Round",
+   "hi": "ऊपर-नीचे और गोल-गोल",
+   "sum": "झूले, पहिये जैसी घूमने और ऊपर-नीचे होने वाली चीज़ों के पीछे का गणित: कोण, वृत्त और बार-बार दोहराए जाने वाले पैटर्न।",
+   "terms": [
+    [
+     "angle",
+     "कोण"
+    ],
+    [
+     "rotation",
+     "घूर्णन"
+    ],
+    [
+     "circle",
+     "वृत्त"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "MpKaoqsG-_k",
+     "channel": "PW Class 9 - NEEV",
+     "title": "I'm Up and Down, and Round and Round ONE SHOT Class 9 Maths Uday Sir PW",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "maths",
+   "n": 6,
+   "en": "Measuring Space: Perimeter and Area",
+   "hi": "परिमाप और क्षेत्रफल",
+   "sum": "आकृतियों का परिमाप और क्षेत्रफल, त्रिभुज और चतुर्भुज के क्षेत्रफल निकालने के तरीके।",
+   "terms": [
+    [
+     "perimeter",
+     "परिमाप"
+    ],
+    [
+     "area",
+     "क्षेत्रफल"
+    ],
+    [
+     "Heron's formula",
+     "हीरोन का सूत्र"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "iZ7awbcQ_mM",
+     "channel": "PW Class 9 - NEEV",
+     "title": "Measuring Space: Perimeter And Area One Shot Class 9 Maths Uday Bhaiya",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "maths",
+   "n": 7,
+   "en": "The Mathematics of Maybe: Introduction to Probability",
+   "hi": "प्रायिकता का परिचय",
+   "sum": "‘शायद’ का गणित: प्रयोग करके किसी घटना के होने की संभावना को संख्या में बताना।",
+   "terms": [
+    [
+     "probability",
+     "प्रायिकता"
+    ],
+    [
+     "experiment",
+     "प्रयोग"
+    ],
+    [
+     "event",
+     "घटना"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "Wd0L1vF5Pg0",
+     "channel": "Class 9 Learn With Mansi",
+     "title": "PROBABILITY ONE SHOT Chapter 7 Ganita Manjari Class 9 ABHYAAS",
+     "lang": "unknown",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "maths",
+   "n": 8,
+   "en": "Predicting What Comes Next: Exploring Sequences and Progressions",
+   "hi": "अनुक्रम और श्रेढ़ियाँ",
+   "sum": "संख्याओं के पैटर्न पहचानकर अगला पद बताना, अनुक्रम और समांतर श्रेढ़ी की शुरुआत।",
+   "terms": [
+    [
+     "sequence",
+     "अनुक्रम"
+    ],
+    [
+     "term",
+     "पद"
+    ],
+    [
+     "pattern",
+     "पैटर्न"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "zmjkoLt8ask",
+     "channel": "B.S SHIKSHA KENDRA",
+     "title": "Predicting What Comes Next Sequences & Progressions Class 9 Maths Chapter 8 New NCERT One Shot",
+     "lang": "unknown",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "science",
+   "n": 2,
+   "en": "Cell: The Building Block of Life",
+   "hi": "कोशिका: जीवन की इकाई",
+   "sum": "कोशिका की बनावट, कोशिका झिल्ली, केंद्रक और दूसरे कोशिकांग, और पौधे व जंतु कोशिका में अंतर।",
+   "terms": [
+    [
+     "cell membrane",
+     "कोशिका झिल्ली"
+    ],
+    [
+     "nucleus",
+     "केंद्रक"
+    ],
+    [
+     "organelle",
+     "कोशिकांग"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "StKYyqO8Uvo",
+     "channel": "Exphub 9th &10th",
+     "title": "Cell: The Building Block of Life Complete Chapter CLASS 9th Science Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "science",
+   "n": 3,
+   "en": "Tissues in Action",
+   "hi": "ऊतक",
+   "sum": "एक जैसी कोशिकाओं के समूह यानी ऊतक: पौधों और जंतुओं के ऊतक और वे क्या काम करते हैं।",
+   "terms": [
+    [
+     "tissue",
+     "ऊतक"
+    ],
+    [
+     "meristematic",
+     "विभज्योतकी"
+    ],
+    [
+     "epithelial",
+     "उपकला"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "w5a41KQyMDg",
+     "channel": "Exphub 9th &10th",
+     "title": "Tissues in Action Class 9th Science New NCERT Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "science",
+   "n": 4,
+   "en": "Describing Motion Around Us",
+   "hi": "गति का वर्णन",
+   "sum": "दूरी और विस्थापन, चाल और वेग, त्वरण, और गति को ग्राफ़ से समझना।",
+   "terms": [
+    [
+     "displacement",
+     "विस्थापन"
+    ],
+    [
+     "velocity",
+     "वेग"
+    ],
+    [
+     "acceleration",
+     "त्वरण"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "5PUxDlHiqdg",
+     "channel": "Exphub 9th &10th",
+     "title": "Describing Motion Around Us CLASS 9th Science One Shot New NCERT Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "science",
+   "n": 5,
+   "en": "Exploring Mixtures and their Separation",
+   "hi": "मिश्रण और उनका पृथक्करण",
+   "sum": "शुद्ध पदार्थ और मिश्रण, विलयन, निलंबन, कोलॉइड, और मिश्रण के भाग अलग करने की विधियाँ।",
+   "terms": [
+    [
+     "mixture",
+     "मिश्रण"
+    ],
+    [
+     "solution",
+     "विलयन"
+    ],
+    [
+     "distillation",
+     "आसवन"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "ABkt8_6c9Gg",
+     "channel": "Exphub 9th &10th",
+     "title": "Exploring Mixtures and Their Separation Class 9th Science New NCERT Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "science",
+   "n": 6,
+   "en": "How Forces Affect Motion",
+   "hi": "बल गति को कैसे बदलता है",
+   "sum": "न्यूटन के गति के नियम, जड़त्व और संवेग।",
+   "terms": [
+    [
+     "force",
+     "बल"
+    ],
+    [
+     "inertia",
+     "जड़त्व"
+    ],
+    [
+     "momentum",
+     "संवेग"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "tRz7Lf1e3hQ",
+     "channel": "Exphub 9th &10th",
+     "title": "How Forces Affect Motion Class 9th Science New NCERT Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "science",
+   "n": 7,
+   "en": "Work, Energy, and Simple Machines",
+   "hi": "कार्य, ऊर्जा और सरल मशीनें",
+   "sum": "कार्य, गतिज और स्थितिज ऊर्जा, शक्ति, और उत्तोलक जैसी सरल मशीनें काम आसान कैसे बनाती हैं।",
+   "terms": [
+    [
+     "work",
+     "कार्य"
+    ],
+    [
+     "kinetic energy",
+     "गतिज ऊर्जा"
+    ],
+    [
+     "lever",
+     "उत्तोलक"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "nry8W8sTca0",
+     "channel": "Exphub 9th &10th",
+     "title": "Work, Energy and Simple Machines Class 9th Science New NCERT Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "science",
+   "n": 8,
+   "en": "Journey Inside the Atom",
+   "hi": "परमाणु के अंदर की यात्रा",
+   "sum": "इलेक्ट्रॉन, प्रोटॉन, न्यूट्रॉन, परमाणु के मॉडल, इलेक्ट्रॉनिक विन्यास और संयोजकता।",
+   "terms": [
+    [
+     "electron",
+     "इलेक्ट्रॉन"
+    ],
+    [
+     "nucleus",
+     "नाभिक"
+    ],
+    [
+     "valency",
+     "संयोजकता"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "0UqHoagKXts",
+     "channel": "Exphub 9th &10th",
+     "title": "Journey Inside the Atom Complete Chapter Class 9 Science New NCERT Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "science",
+   "n": 9,
+   "en": "Atomic Foundations of Matter",
+   "hi": "पदार्थ की परमाणु नींव",
+   "sum": "परमाणु और अणु, रासायनिक संयोजन के नियम, परमाणु द्रव्यमान और मोल की अवधारणा।",
+   "terms": [
+    [
+     "molecule",
+     "अणु"
+    ],
+    [
+     "atomic mass",
+     "परमाणु द्रव्यमान"
+    ],
+    [
+     "mole",
+     "मोल"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "w3Jh3qvvGbI",
+     "channel": "Indori Master",
+     "title": "Atomic Foundations of Matter FULL CHAPTER in One Shot Class 9 Science New NCERT",
+     "lang": "unknown",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "science",
+   "n": 10,
+   "en": "Sound Waves: Characteristics and Applications",
+   "hi": "ध्वनि तरंगें",
+   "sum": "ध्वनि कैसे चलती है, आवृत्ति और आयाम, प्रतिध्वनि, और पराध्वनि के उपयोग।",
+   "terms": [
+    [
+     "frequency",
+     "आवृत्ति"
+    ],
+    [
+     "amplitude",
+     "आयाम"
+    ],
+    [
+     "echo",
+     "प्रतिध्वनि"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "UpXKKEbCByA",
+     "channel": "Exphub 9th &10th",
+     "title": "Sound Waves: Characteristics and Applications Complete Chapter CLASS 9th Science Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "science",
+   "n": 11,
+   "en": "Reproduction: How Life Continues",
+   "hi": "जनन: जीवन कैसे चलता है",
+   "sum": "जीव अपनी संख्या कैसे बढ़ाते हैं: अलैंगिक और लैंगिक जनन के तरीके।",
+   "terms": [
+    [
+     "reproduction",
+     "जनन"
+    ],
+    [
+     "asexual",
+     "अलैंगिक"
+    ],
+    [
+     "fertilisation",
+     "निषेचन"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "Zln1XtTYJ44",
+     "channel": "Exphub 9th &10th",
+     "title": "Reproduction: How Life Continues Class 9th Science New NCERT Prashant Kirad",
+     "lang": "hinglish",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "science",
+   "n": 12,
+   "en": "Patterns in Life: Diversity and Classification",
+   "hi": "जीवन में विविधता और वर्गीकरण",
+   "sum": "इतने सारे जीवों को समूहों में बाँटना: वर्गीकरण क्यों और कैसे, और मुख्य जगत।",
+   "terms": [
+    [
+     "classification",
+     "वर्गीकरण"
+    ],
+    [
+     "species",
+     "प्रजाति"
+    ],
+    [
+     "kingdom",
+     "जगत"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "aA1JgZOCY9U",
+     "channel": "Astha Suryavanshi | Your Biology Teacher",
+     "title": "Class 9 Patterns in Life: Diversity & Classification ONE SHOT Ch 12 New NCERT",
+     "lang": "unknown",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "cls": "9",
+   "sub": "science",
+   "n": 13,
+   "en": "Earth as a System: Energy, Matter, and Life",
+   "hi": "पृथ्वी एक तंत्र",
+   "sum": "पृथ्वी पर ऊर्जा का प्रवाह, पानी और कार्बन जैसे चक्र, और जीवन इनसे कैसे जुड़ा है।",
+   "terms": [
+    [
+     "cycle",
+     "चक्र"
+    ],
+    [
+     "atmosphere",
+     "वायुमंडल"
+    ],
+    [
+     "ecosystem",
+     "पारितंत्र"
+    ]
+   ],
+   "videos": [
+    {
+     "id": "rsD_AUaXTQQ",
+     "channel": "Astha Suryavanshi | Your Biology Teacher",
+     "title": "Earth as a System: Energy, Matter, and Life Class 9 Science One Shot New NCERT",
+     "lang": "unknown",
+     "checked": true
+    }
+   ]
+  }
+ ],
+ "courses": [
+  {
+   "cls": "10",
+   "sub": "science",
+   "id": "PL4BZMEV0Q77jNUlpwx7M_BUNfjfpVpVfX",
+   "channel": "Magnet Brains Hindi Medium",
+   "title": "Class 10 Physics भौतिकी हिंदी Medium Complete Course",
+   "lang": "hi",
+   "checked": true
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "id": "PL4BZMEV0Q77hzjIXvKLa-P9IUPHhwlhx4",
+   "channel": "Magnet Brains Hindi Medium",
+   "title": "Class 10 Chemistry रसायन विज्ञान हिंदी Medium",
+   "lang": "hi",
+   "checked": false
+  },
+  {
+   "cls": "10",
+   "sub": "science",
+   "id": "PL4BZMEV0Q77g15hU5FceSXQiDVUlIGX8_",
+   "channel": "Magnet Brains Hindi Medium",
+   "title": "Class 10 Biology जीवविज्ञान हिंदी Medium",
+   "lang": "hi",
+   "checked": false
+  }
+ ]
+}
