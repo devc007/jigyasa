@@ -9,7 +9,7 @@ Open http://localhost:8000 and click a video.
 
 ## Option A: GitHub Pages (free)
 1. On github.com, create a new public repository, for example `padhai-tube`.
-2. Add file > Upload files > upload `docs/index.html` > Commit.
+2. Add file > Upload files > upload the whole project (with the `docs` folder) > Commit.
 3. Settings > Pages > Source: "Deploy from a branch", Branch: `main`, folder `/docs` > Save.
 4. After a minute or two the site is at `https://<your-username>.github.io/padhai-tube/`.
 
