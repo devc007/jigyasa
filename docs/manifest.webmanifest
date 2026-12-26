@@ -1,0 +1,14 @@
+{
+  "name": "Padhai Tube",
+  "short_name": "Padhai Tube",
+  "description": "Picked YouTube videos for every Class 9 and 10 NCERT Maths and Science chapter, with Hindi and English help.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b1f5e",
+  "theme_color": "#1b1f5e",
+  "lang": "hi",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

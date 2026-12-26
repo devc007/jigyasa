@@ -22,4 +22,4 @@ Open http://localhost:8000 and click a video.
 ## Updating videos or chapters
 1. Edit `videos-found.tsv` (one video per line, tab separated) or `chapters.py`.
 2. Run `python3 build.py`. It rewrites `docs/index.html` and `data.json`.
-3. Upload the new `docs/index.html` (GitHub: replace the file; Vercel redeploys by itself).
+3. Upload the new files in `docs/` (GitHub: replace them; Vercel redeploys by itself).

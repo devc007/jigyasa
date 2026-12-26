@@ -7,6 +7,7 @@
    "en": "Real Numbers",
    "hi": "वास्तविक संख्याएँ",
    "sum": "हर संख्या को अभाज्य गुणनखंडों में तोड़ना (अंकगणित की आधारभूत प्रमेय), HCF और LCM निकालना, और √2 जैसी संख्याएँ अपरिमेय क्यों हैं, यह साबित करना।",
+   "sumEn": "Break any number into prime factors (Fundamental Theorem of Arithmetic), find HCF and LCM, and prove why numbers like √2 are irrational.",
    "terms": [
     [
      "prime factorisation",
@@ -56,6 +57,7 @@
    "en": "Polynomials",
    "hi": "बहुपद",
    "sum": "बहुपद के शून्यक क्या होते हैं, ग्राफ़ पर वे कहाँ दिखते हैं, और द्विघात बहुपद के शून्यकों और गुणांकों के बीच का संबंध।",
+   "sumEn": "What the zeroes of a polynomial are, where they show up on a graph, and how the zeroes and coefficients of a quadratic polynomial are linked.",
    "terms": [
     [
      "zero of a polynomial",
@@ -87,6 +89,7 @@
    "en": "Pair of Linear Equations in Two Variables",
    "hi": "दो चरों वाले रैखिक समीकरणों का युग्म",
    "sum": "दो समीकरणों को साथ में हल करना: ग्राफ़ से, प्रतिस्थापन विधि से और विलोपन विधि से, और शब्द-प्रश्नों को समीकरण में बदलना।",
+   "sumEn": "Solve two equations together by graph, substitution and elimination, and turn word problems into equations.",
    "terms": [
     [
      "substitution",
@@ -122,6 +125,7 @@
    "en": "Quadratic Equations",
    "hi": "द्विघात समीकरण",
    "sum": "ax² + bx + c = 0 जैसे समीकरणों को गुणनखंड से और द्विघात सूत्र से हल करना, और विविक्तकर से मूलों की प्रकृति जानना।",
+   "sumEn": "Solve equations like ax² + bx + c = 0 by factorisation and by the quadratic formula, and use the discriminant to know the nature of the roots.",
    "terms": [
     [
      "roots",
@@ -167,6 +171,7 @@
    "en": "Arithmetic Progressions",
    "hi": "समांतर श्रेढ़ी",
    "sum": "ऐसे क्रम जिनमें हर बार एक ही संख्या जुड़ती है: n वाँ पद और पहले n पदों का योग निकालना।",
+   "sumEn": "Lists where the same number is added each time: find the nth term and the sum of the first n terms.",
    "terms": [
     [
      "common difference",
@@ -198,6 +203,7 @@
    "en": "Triangles",
    "hi": "त्रिभुज",
    "sum": "समरूप त्रिभुज, आधारभूत समानुपातिकता प्रमेय (थेल्स प्रमेय), और दो त्रिभुज समरूप हैं यह पहचानने की कसौटियाँ।",
+   "sumEn": "Similar triangles, the Basic Proportionality Theorem (Thales theorem), and the tests to check if two triangles are similar.",
    "terms": [
     [
      "similar",
@@ -236,6 +242,7 @@
    "en": "Coordinate Geometry",
    "hi": "निर्देशांक ज्यामिति",
    "sum": "दो बिंदुओं के बीच की दूरी (दूरी सूत्र) और किसी रेखाखंड को दिए अनुपात में बाँटने वाला बिंदु (विभाजन सूत्र)।",
+   "sumEn": "The distance between two points (distance formula) and the point that divides a line segment in a given ratio (section formula).",
    "terms": [
     [
      "distance formula",
@@ -274,6 +281,7 @@
    "en": "Introduction to Trigonometry",
    "hi": "त्रिकोणमिति का परिचय",
    "sum": "समकोण त्रिभुज में sin, cos, tan जैसे अनुपात, 0°, 30°, 45°, 60°, 90° के मान, और मुख्य सर्वसमिकाएँ।",
+   "sumEn": "Ratios like sin, cos and tan in a right triangle, their values at 0°, 30°, 45°, 60° and 90°, and the main identities.",
    "terms": [
     [
      "ratio",
@@ -305,6 +313,7 @@
    "en": "Some Applications of Trigonometry",
    "hi": "त्रिकोणमिति के कुछ अनुप्रयोग",
    "sum": "त्रिकोणमिति से मीनार, पेड़ या इमारत की ऊँचाई और दूरी निकालना, उन्नयन और अवनमन कोण की मदद से।",
+   "sumEn": "Use trigonometry to find the height and distance of a tower, tree or building, with angles of elevation and depression.",
    "terms": [
     [
      "angle of elevation",
@@ -336,6 +345,7 @@
    "en": "Circles",
    "hi": "वृत्त",
    "sum": "वृत्त की स्पर्श रेखा: वह त्रिज्या पर लंब होती है, और बाहर के एक बिंदु से खींची गई दोनों स्पर्श रेखाएँ बराबर होती हैं।",
+   "sumEn": "Tangents to a circle: a tangent is perpendicular to the radius, and the two tangents from an outside point are equal.",
    "terms": [
     [
      "tangent",
@@ -367,6 +377,7 @@
    "en": "Areas Related to Circles",
    "hi": "वृत्तों से संबंधित क्षेत्रफल",
    "sum": "वृत्त के टुकड़ों का क्षेत्रफल: त्रिज्यखंड (पिज़्ज़ा के स्लाइस जैसा) और वृत्तखंड, और चाप की लंबाई।",
+   "sumEn": "Area of parts of a circle: a sector (like a pizza slice) and a segment, and the length of an arc.",
    "terms": [
     [
      "sector",
@@ -398,6 +409,7 @@
    "en": "Surface Areas and Volumes",
    "hi": "पृष्ठीय क्षेत्रफल और आयतन",
    "sum": "बेलन, शंकु, गोला जैसी आकृतियों को जोड़कर बनी चीज़ों का पृष्ठीय क्षेत्रफल और आयतन निकालना।",
+   "sumEn": "Surface area and volume of objects made by joining shapes like cylinders, cones and spheres.",
    "terms": [
     [
      "cylinder",
@@ -433,6 +445,7 @@
    "en": "Statistics",
    "hi": "सांख्यिकी",
    "sum": "वर्गीकृत आँकड़ों का माध्य, माध्यक और बहुलक निकालना।",
+   "sumEn": "Find the mean, median and mode of grouped data.",
    "terms": [
     [
      "mean",
@@ -468,6 +481,7 @@
    "en": "Probability",
    "hi": "प्रायिकता",
    "sum": "किसी घटना के होने की संभावना को संख्या में बताना: सिक्का, पासा और ताश के सवाल।",
+   "sumEn": "Give the chance of an event as a number: questions on coins, dice and playing cards.",
    "terms": [
     [
      "event",
@@ -499,6 +513,7 @@
    "en": "Chemical Reactions and Equations",
    "hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
    "sum": "रासायनिक समीकरण लिखना और संतुलित करना, अभिक्रियाओं के प्रकार (संयोजन, वियोजन, विस्थापन, रेडॉक्स), संक्षारण और विकृतगंधिता।",
+   "sumEn": "Write and balance chemical equations, types of reactions (combination, decomposition, displacement, redox), corrosion and rancidity.",
    "terms": [
     [
      "reactant",
@@ -534,6 +549,7 @@
    "en": "Acids, Bases and Salts",
    "hi": "अम्ल, क्षारक एवं लवण",
    "sum": "सूचकों से अम्ल और क्षारक पहचानना, pH स्केल, उदासीनीकरण, और बेकिंग सोडा, धोने का सोडा, ब्लीचिंग पाउडर जैसे रोज़ के लवण।",
+   "sumEn": "Tell acids and bases apart with indicators, the pH scale, neutralisation, and everyday salts like baking soda, washing soda and bleaching powder.",
    "terms": [
     [
      "indicator",
@@ -565,6 +581,7 @@
    "en": "Metals and Non-metals",
    "hi": "धातु एवं अधातु",
    "sum": "धातुओं और अधातुओं के गुण, सक्रियता श्रेणी, आयनिक यौगिक, अयस्क से धातु निकालना और संक्षारण से बचाव।",
+   "sumEn": "Properties of metals and non-metals, the reactivity series, ionic compounds, getting metals from ores, and stopping corrosion.",
    "terms": [
     [
      "reactivity series",
@@ -596,6 +613,7 @@
    "en": "Carbon and its Compounds",
    "hi": "कार्बन एवं उसके यौगिक",
    "sum": "सहसंयोजी आबंध, कार्बन की शृंखला बनाने की क्षमता, समजातीय श्रेणी, एथेनॉल, एथेनॉइक अम्ल, साबुन और अपमार्जक।",
+   "sumEn": "Covalent bonds, how carbon forms chains, homologous series, ethanol, ethanoic acid, soaps and detergents.",
    "terms": [
     [
      "covalent bond",
@@ -627,6 +645,7 @@
    "en": "Life Processes",
    "hi": "जैव प्रक्रम",
    "sum": "शरीर को ज़िंदा रखने वाले काम: पोषण, श्वसन, पौधों और जंतुओं में परिवहन, और उत्सर्जन।",
+   "sumEn": "The work that keeps the body alive: nutrition, respiration, transport in plants and animals, and excretion.",
    "terms": [
     [
      "photosynthesis",
@@ -658,6 +677,7 @@
    "en": "Control and Coordination",
    "hi": "नियंत्रण एवं समन्वय",
    "sum": "तंत्रिका तंत्र, प्रतिवर्ती क्रिया, मस्तिष्क के भाग, पौधों के हॉर्मोन और मनुष्य की अंतःस्रावी ग्रंथियाँ।",
+   "sumEn": "The nervous system, reflex action, parts of the brain, plant hormones and the human endocrine glands.",
    "terms": [
     [
      "neuron",
@@ -689,6 +709,7 @@
    "en": "How do Organisms Reproduce?",
    "hi": "जीव जनन कैसे करते हैं",
    "sum": "अलैंगिक और लैंगिक जनन, फूलों वाले पौधों में जनन, मनुष्य का जनन तंत्र और जनन स्वास्थ्य।",
+   "sumEn": "Asexual and sexual reproduction, reproduction in flowering plants, the human reproductive system and reproductive health.",
    "terms": [
     [
      "fertilisation",
@@ -720,6 +741,7 @@
    "en": "Heredity",
    "hi": "आनुवंशिकता",
    "sum": "मेंडल के मटर के प्रयोग, लक्षण माता-पिता से बच्चों में कैसे आते हैं, और लिंग निर्धारण।",
+   "sumEn": "Mendel's pea experiments, how traits pass from parents to children, and how sex is decided.",
    "terms": [
     [
      "trait",
@@ -755,6 +777,7 @@
    "en": "Light: Reflection and Refraction",
    "hi": "प्रकाश: परावर्तन तथा अपवर्तन",
    "sum": "दर्पण और लेंस से बनने वाले प्रतिबिंब, दर्पण और लेंस सूत्र, अपवर्तनांक और लेंस की क्षमता।",
+   "sumEn": "Images made by mirrors and lenses, the mirror and lens formulas, refractive index and the power of a lens.",
    "terms": [
     [
      "reflection",
@@ -786,6 +809,7 @@
    "en": "The Human Eye and the Colourful World",
    "hi": "मानव नेत्र तथा रंगबिरंगा संसार",
    "sum": "आँख कैसे देखती है, दृष्टि दोष और उनका सुधार, प्रिज़्म से रंगों का बँटना, और आसमान नीला क्यों दिखता है।",
+   "sumEn": "How the eye sees, eye defects and how to correct them, a prism splitting light into colours, and why the sky looks blue.",
    "terms": [
     [
      "dispersion",
@@ -817,6 +841,7 @@
    "en": "Electricity",
    "hi": "विद्युत",
    "sum": "विद्युत धारा, विभवांतर, ओम का नियम, प्रतिरोधों को श्रेणी और पार्श्व में जोड़ना, ऊष्मीय प्रभाव और विद्युत शक्ति।",
+   "sumEn": "Electric current, potential difference, Ohm's law, resistors in series and parallel, the heating effect and electric power.",
    "terms": [
     [
      "current",
@@ -848,6 +873,7 @@
    "en": "Magnetic Effects of Electric Current",
    "hi": "विद्युत धारा के चुंबकीय प्रभाव",
    "sum": "चुंबकीय क्षेत्र रेखाएँ, दक्षिण-हस्त अंगुष्ठ नियम, परिनालिका, धारावाही चालक पर बल और घर की वायरिंग।",
+   "sumEn": "Magnetic field lines, the right-hand thumb rule, the solenoid, force on a current-carrying conductor, and house wiring.",
    "terms": [
     [
      "magnetic field",
@@ -879,6 +905,7 @@
    "en": "Our Environment",
    "hi": "हमारा पर्यावरण",
    "sum": "पारितंत्र, आहार शृंखला और आहार जाल, पोषी स्तर, ओज़ोन परत, और कचरे का प्रबंधन।",
+   "sumEn": "Ecosystems, food chains and food webs, trophic levels, the ozone layer, and managing waste.",
    "terms": [
     [
      "ecosystem",
@@ -910,6 +937,7 @@
    "en": "Orienting Yourself: The Use of Coordinates",
    "hi": "निर्देशांकों का उपयोग",
    "sum": "समतल पर किसी बिंदु की जगह x और y निर्देशांकों से बताना, अक्ष और चतुर्थांश, और बिंदुओं को ग्राफ़ पर अंकित करना।",
+   "sumEn": "Give the place of a point on a plane with x and y coordinates, axes and quadrants, and plot points on a graph.",
    "terms": [
     [
      "coordinates",
@@ -945,6 +973,7 @@
    "en": "Introduction to Linear Polynomials",
    "hi": "रैखिक बहुपदों का परिचय",
    "sum": "ax + b जैसे व्यंजक, उनका मान निकालना, और ग्राफ़ पर उनका सीधी रेखा के रूप में दिखना।",
+   "sumEn": "Expressions like ax + b, finding their value, and how they show up as a straight line on a graph.",
    "terms": [
     [
      "variable",
@@ -976,6 +1005,7 @@
    "en": "The World of Numbers",
    "hi": "संख्याओं की दुनिया",
    "sum": "परिमेय और अपरिमेय संख्याएँ, वास्तविक संख्याएँ, और उन्हें संख्या रेखा पर दिखाना।",
+   "sumEn": "Rational and irrational numbers, real numbers, and showing them on the number line.",
    "terms": [
     [
      "rational",
@@ -1007,6 +1037,7 @@
    "en": "Exploring Algebraic Identities",
    "hi": "बीजीय सर्वसमिकाएँ",
    "sum": "(a + b)², (a − b)², a² − b² जैसी सर्वसमिकाएँ, उन्हें ज्यामिति से समझना और गुणनखंड में इस्तेमाल करना।",
+   "sumEn": "Identities like (a + b)², (a − b)² and a² − b², seeing them with geometry, and using them to factorise.",
    "terms": [
     [
      "identity",
@@ -1038,6 +1069,7 @@
    "en": "I'm Up and Down, and Round and Round",
    "hi": "ऊपर-नीचे और गोल-गोल",
    "sum": "झूले, पहिये जैसी घूमने और ऊपर-नीचे होने वाली चीज़ों के पीछे का गणित: कोण, वृत्त और बार-बार दोहराए जाने वाले पैटर्न।",
+   "sumEn": "The maths behind things that spin and go up and down, like swings and wheels: angles, circles and repeating patterns.",
    "terms": [
     [
      "angle",
@@ -1069,6 +1101,7 @@
    "en": "Measuring Space: Perimeter and Area",
    "hi": "परिमाप और क्षेत्रफल",
    "sum": "आकृतियों का परिमाप और क्षेत्रफल, त्रिभुज और चतुर्भुज के क्षेत्रफल निकालने के तरीके।",
+   "sumEn": "Perimeter and area of shapes, and ways to find the area of triangles and quadrilaterals.",
    "terms": [
     [
      "perimeter",
@@ -1100,6 +1133,7 @@
    "en": "The Mathematics of Maybe: Introduction to Probability",
    "hi": "प्रायिकता का परिचय",
    "sum": "‘शायद’ का गणित: प्रयोग करके किसी घटना के होने की संभावना को संख्या में बताना।",
+   "sumEn": "The maths of 'maybe': do experiments and give the chance of an event as a number.",
    "terms": [
     [
      "probability",
@@ -1131,6 +1165,7 @@
    "en": "Predicting What Comes Next: Exploring Sequences and Progressions",
    "hi": "अनुक्रम और श्रेढ़ियाँ",
    "sum": "संख्याओं के पैटर्न पहचानकर अगला पद बताना, अनुक्रम और समांतर श्रेढ़ी की शुरुआत।",
+   "sumEn": "Spot number patterns to tell the next term, and a first look at sequences and arithmetic progressions.",
    "terms": [
     [
      "sequence",
@@ -1162,6 +1197,7 @@
    "en": "Cell: The Building Block of Life",
    "hi": "कोशिका: जीवन की इकाई",
    "sum": "कोशिका की बनावट, कोशिका झिल्ली, केंद्रक और दूसरे कोशिकांग, और पौधे व जंतु कोशिका में अंतर।",
+   "sumEn": "The structure of a cell, the cell membrane, nucleus and other organelles, and how plant and animal cells differ.",
    "terms": [
     [
      "cell membrane",
@@ -1193,6 +1229,7 @@
    "en": "Tissues in Action",
    "hi": "ऊतक",
    "sum": "एक जैसी कोशिकाओं के समूह यानी ऊतक: पौधों और जंतुओं के ऊतक और वे क्या काम करते हैं।",
+   "sumEn": "Groups of similar cells called tissues: plant and animal tissues and the work they do.",
    "terms": [
     [
      "tissue",
@@ -1224,6 +1261,7 @@
    "en": "Describing Motion Around Us",
    "hi": "गति का वर्णन",
    "sum": "दूरी और विस्थापन, चाल और वेग, त्वरण, और गति को ग्राफ़ से समझना।",
+   "sumEn": "Distance and displacement, speed and velocity, acceleration, and understanding motion with graphs.",
    "terms": [
     [
      "displacement",
@@ -1255,6 +1293,7 @@
    "en": "Exploring Mixtures and their Separation",
    "hi": "मिश्रण और उनका पृथक्करण",
    "sum": "शुद्ध पदार्थ और मिश्रण, विलयन, निलंबन, कोलॉइड, और मिश्रण के भाग अलग करने की विधियाँ।",
+   "sumEn": "Pure substances and mixtures, solutions, suspensions, colloids, and ways to separate the parts of a mixture.",
    "terms": [
     [
      "mixture",
@@ -1286,6 +1325,7 @@
    "en": "How Forces Affect Motion",
    "hi": "बल गति को कैसे बदलता है",
    "sum": "न्यूटन के गति के नियम, जड़त्व और संवेग।",
+   "sumEn": "Newton's laws of motion, inertia and momentum.",
    "terms": [
     [
      "force",
@@ -1317,6 +1357,7 @@
    "en": "Work, Energy, and Simple Machines",
    "hi": "कार्य, ऊर्जा और सरल मशीनें",
    "sum": "कार्य, गतिज और स्थितिज ऊर्जा, शक्ति, और उत्तोलक जैसी सरल मशीनें काम आसान कैसे बनाती हैं।",
+   "sumEn": "Work, kinetic and potential energy, power, and how simple machines like levers make work easier.",
    "terms": [
     [
      "work",
@@ -1348,6 +1389,7 @@
    "en": "Journey Inside the Atom",
    "hi": "परमाणु के अंदर की यात्रा",
    "sum": "इलेक्ट्रॉन, प्रोटॉन, न्यूट्रॉन, परमाणु के मॉडल, इलेक्ट्रॉनिक विन्यास और संयोजकता।",
+   "sumEn": "Electrons, protons, neutrons, models of the atom, electronic configuration and valency.",
    "terms": [
     [
      "electron",
@@ -1379,6 +1421,7 @@
    "en": "Atomic Foundations of Matter",
    "hi": "पदार्थ की परमाणु नींव",
    "sum": "परमाणु और अणु, रासायनिक संयोजन के नियम, परमाणु द्रव्यमान और मोल की अवधारणा।",
+   "sumEn": "Atoms and molecules, laws of chemical combination, atomic mass and the mole concept.",
    "terms": [
     [
      "molecule",
@@ -1410,6 +1453,7 @@
    "en": "Sound Waves: Characteristics and Applications",
    "hi": "ध्वनि तरंगें",
    "sum": "ध्वनि कैसे चलती है, आवृत्ति और आयाम, प्रतिध्वनि, और पराध्वनि के उपयोग।",
+   "sumEn": "How sound travels, frequency and amplitude, echo, and uses of ultrasound.",
    "terms": [
     [
      "frequency",
@@ -1441,6 +1485,7 @@
    "en": "Reproduction: How Life Continues",
    "hi": "जनन: जीवन कैसे चलता है",
    "sum": "जीव अपनी संख्या कैसे बढ़ाते हैं: अलैंगिक और लैंगिक जनन के तरीके।",
+   "sumEn": "How living things make more of their kind: ways of asexual and sexual reproduction.",
    "terms": [
     [
      "reproduction",
@@ -1472,6 +1517,7 @@
    "en": "Patterns in Life: Diversity and Classification",
    "hi": "जीवन में विविधता और वर्गीकरण",
    "sum": "इतने सारे जीवों को समूहों में बाँटना: वर्गीकरण क्यों और कैसे, और मुख्य जगत।",
+   "sumEn": "Sorting so many living things into groups: why and how we classify, and the main kingdoms.",
    "terms": [
     [
      "classification",
@@ -1503,6 +1549,7 @@
    "en": "Earth as a System: Energy, Matter, and Life",
    "hi": "पृथ्वी एक तंत्र",
    "sum": "पृथ्वी पर ऊर्जा का प्रवाह, पानी और कार्बन जैसे चक्र, और जीवन इनसे कैसे जुड़ा है।",
+   "sumEn": "How energy flows on Earth, cycles like water and carbon, and how life is linked to them.",
    "terms": [
     [
      "cycle",

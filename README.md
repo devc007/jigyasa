@@ -1,13 +1,22 @@
-# Padhai Tube (first version)
+# Padhai Tube (version 2)
 
 A HackerTube-style study video finder for Class 9 and 10 students who think in Hindi.
-Pick class, subject and chapter; see a Hindi summary, key English words with Hindi meanings, and picked YouTube videos tagged Hindi or Hinglish.
+Pick class, subject and chapter; watch a picked YouTube video, read a short summary, and learn the key English words with Hindi meanings.
+
+## What's new in version 2 (Dec 26, 2026)
+- The whole interface switches between Hindi and English (top bar, or the language screen on first open). Summaries come in both languages, with a link to read the other one.
+- Phone-first chapter list with progress, a "continue" card and a "Only Hindi-medium videos" switch.
+- Chapter page: player on top, then Videos / Summary / Words tabs on phones (side by side on wide screens). The first video is marked "Start here".
+- A speaker button on each key English word reads it aloud, for students who read English better than they hear it.
+- Installable: `docs/` has a web app manifest, icon and a small service worker, so phones can add it to the home screen once it is online.
 
 ## Files
 - `docs/index.html` – the whole app in one file (data inlined). Host it anywhere static; see `DEPLOY.md`. On your own site videos play inside the page through YouTube's player. On the claude.ai preview they open on YouTube, because claude.ai pages can't embed other sites.
 - `DEPLOY.md` – steps for GitHub Pages and Vercel.
 - `template.html` – the page code without data.
-- `chapters.py` – chapter list, Hindi names, summaries and key words.
+- `chapters.py` – chapter list, Hindi names, Hindi summaries and key words.
+- `summaries_en.py` – the same summaries in simple English.
+- `docs/manifest.webmanifest`, `docs/icon.svg`, `docs/sw.js` – make the site installable on phones.
 - `videos-found.tsv` – every video picked, with channel and language tag (tab separated).
 - `data.json` – built data (chapters + videos).
 - `build.py` – rebuilds `data.json` and `docs/index.html`: `python3 build.py`.

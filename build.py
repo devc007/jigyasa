@@ -5,6 +5,7 @@ import csv, json, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here)
 from chapters import CH
+from summaries_en import EN
 
 LANG = {"hi": "hi", "hinglish": "hinglish"}  # anything else -> unknown
 ORDER = {"hi": 0, "hinglish": 1, "unknown": 2}
@@ -28,7 +29,7 @@ chapters = []
 for (cls, sub), rows in CH.items():
     for n, en, hi, summ, terms in rows:
         v = sorted(vids.get((cls, sub, n), []), key=lambda x: ORDER[x["lang"]])
-        chapters.append({"cls": cls, "sub": sub, "n": n, "en": en, "hi": hi, "sum": summ, "terms": terms, "videos": v})
+        chapters.append({"cls": cls, "sub": sub, "n": n, "en": en, "hi": hi, "sum": summ, "sumEn": EN.get((cls, sub, n), ""), "terms": terms, "videos": v})
 
 data = {"chapters": chapters, "courses": courses}
 with open(os.path.join(here, "data.json"), "w", encoding="utf-8") as f:
