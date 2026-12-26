@@ -6,7 +6,7 @@
 <title>Jigyasa</title>
 <meta name="claude:search" content="Jigyasa (जिज्ञासा, curiosity) is a phone-first study video app for Class 9 and 10 students who think in Hindi. The whole interface switches between Hindi and English. Students pick class and subject on big coloured tiles, browse colourful chapter cards with progress, and open a chapter to watch a picked YouTube video, read a short summary and learn key English words with Hindi meanings and a speaker button.">
 <meta name="description" content="Picked YouTube videos for every Class 9 and 10 NCERT Maths and Science chapter, with Hindi and English help.">
-<meta name="theme-color" content="#4338ca">
+<meta name="theme-color" content="#c2521d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -14,16 +14,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4f5fb;--card:#ffffff;--soft:#eceefa;--ink:#151837;--muted:#5d6288;--line:#e3e6f3;--brand:#4338ca;--hi:#b4410f;--hg:#1d4ed8;--ok:#0f8a46;
+:root{color-scheme:light;--bg:#fff8ef;--card:#ffffff;--soft:#fcefdf;--ink:#2e1f14;--muted:#7a6250;--line:#f1e2cf;--brand:#c2521d;--hi:#b4410f;--hg:#8a5a00;--ok:#0f8a46;
 
 
 --sun:#ffc12e;--sunInk:#2b2100;
---m1:#4f46e5;--m2:#7c3aed;--s1:#0d9488;--s2:#0284c7;
+--m1:#f08a24;--m2:#c2521d;--s1:#ec5d7a;--s2:#b8325a;
 
---r:20px;--sh:0 1px 2px #0f12300a,0 8px 24px -10px #0f123026;
+--r:20px;--sh:0 1px 2px #3a24100d,0 8px 24px -10px #3a241026;
 --head:"Baloo 2",Hind,"Noto Sans Devanagari",system-ui,sans-serif}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1022;--card:#171a33;--soft:#222647;--ink:#eef0ff;--muted:#a7acd2;--line:#2a2e55;--brand:#8b85ff;--hi:#ffb184;--hg:#9cc0ff;--ok:#55d98d;}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0d1022;--card:#171a33;--soft:#222647;--ink:#eef0ff;--muted:#a7acd2;--line:#2a2e55;--brand:#8b85ff;--hi:#ffb184;--hg:#9cc0ff;--ok:#55d98d;}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1a1410;--card:#241c16;--soft:#33281f;--ink:#fbefe2;--muted:#c9b29c;--line:#3d3027;--brand:#ffa36b;--hi:#ffb184;--hg:#f2c46d;--ok:#6fdc9b;}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a1410;--card:#241c16;--soft:#33281f;--ink:#fbefe2;--muted:#c9b29c;--line:#3d3027;--brand:#ffa36b;--hi:#ffb184;--hg:#f2c46d;--ok:#6fdc9b;}
 
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
@@ -44,7 +44,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
 .ib svg{width:21px;height:21px}
 .lsw{display:flex;background:var(--soft);border-radius:14px;padding:3px;flex:none}
 .lsw button{border:0;background:none;min-height:38px;min-width:46px;padding:0 10px;border-radius:11px;font-weight:600;font-size:15px;color:var(--muted)}
-.lsw button[aria-pressed=true]{background:var(--brand);color:#fff}
+.lsw button[aria-pressed=true]{background:var(--brand);color:var(--card)}
 .sbar{display:none;padding-bottom:12px}.sbar.open{display:block}
 .sbar input{width:100%;min-height:48px;font-size:17px;padding:8px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
 .sbar input:focus{border-color:var(--brand);outline:0}
@@ -64,8 +64,8 @@ main{padding-block:18px 48px}
 .sub[data-v=science]{background:linear-gradient(140deg,var(--s1),var(--s2))}
 .sub[aria-pressed=true]{opacity:1;outline:3px solid var(--sun);outline-offset:3px}
 .sub svg{position:absolute;right:-10px;top:-8px;width:96px;height:96px;opacity:.35}
-.sub b{font:800 clamp(22px,5vw,28px)/1.1 var(--head);position:relative}
-.sub small{font-size:14px;opacity:.92;position:relative}
+.sub b{font:800 clamp(22px,5vw,28px)/1.1 var(--head);position:relative;text-shadow:0 1px 8px #5a1e0080}
+.sub small{font-size:14px;font-weight:600;position:relative;text-shadow:0 1px 6px #5a1e0080}
 .sub .bar{background:#ffffff40;margin-top:8px}.sub .bar i{background:#fff}
 .bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:inherit;background:var(--ok)}
@@ -120,7 +120,7 @@ main{padding-block:18px 48px}
 .player{aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden;position:relative;box-shadow:0 16px 40px -14px #0008}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .cover{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;display:grid;place-items:center;color:#fff;text-decoration:none}
-.cover.maths{background:linear-gradient(140deg,#312e81,var(--m2))}.cover.science{background:linear-gradient(140deg,#134e4a,var(--s2))}
+.cover.maths{background:linear-gradient(140deg,#7c2d12,var(--m2))}.cover.science{background:linear-gradient(140deg,#7a1d3a,var(--s2))}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
 .cover .pat{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
 .play{position:relative;width:78px;height:78px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 8px 28px #0007}
@@ -154,7 +154,7 @@ main{padding-block:18px 48px}
 .words .w{flex:1}
 .words b{display:block;font-weight:600;font-size:17px;line-height:1.3}
 .words span{display:block;color:var(--muted);font-size:15px;line-height:1.35}
-.say{width:46px;height:46px;border-radius:14px;border:0;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
+.say{width:46px;height:46px;border-radius:14px;border:0;background:var(--brand);color:var(--card);display:grid;place-items:center;flex:none}
 .say svg{width:21px;height:21px}
 .tip{font-size:14px;color:var(--muted);margin:12px 0 0}
 .nav2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
@@ -163,7 +163,7 @@ main{padding-block:18px 48px}
 .nav2 .next{text-align:end}
 
 /* first run */
-.first{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#4338ca,#7c3aed 60%,#0d9488);color:#fff;display:grid;place-items:center;padding:24px;overflow:auto}
+.first{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#f6a04d,#d9622b 55%,#b8325a);color:#fff;display:grid;place-items:center;padding:24px;overflow:auto}
 .first .in{max-width:400px;width:100%;text-align:center}
 .first .mk{width:84px;height:84px;margin:0 auto 10px}
 .first .nm{font:800 46px/1 var(--head)}
@@ -181,7 +181,7 @@ footer p{margin:0 0 6px;max-width:85ch}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#home" aria-label="Jigyasa"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#4338ca"/><circle cx="24" cy="21" r="11" fill="#ffc12e"/><path d="M21 15.5v11l9-5.5z" fill="#4338ca"/><rect x="15" y="36" width="18" height="4" rx="2" fill="#fff" opacity=".9"/></svg><span id="logoTxt">जिज्ञासा</span></a>
+    <a class="logo" href="#home" aria-label="Jigyasa"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#c2521d"/><circle cx="24" cy="21" r="11" fill="#ffc12e"/><path d="M21 15.5v11l9-5.5z" fill="#c2521d"/><rect x="15" y="36" width="18" height="4" rx="2" fill="#fff" opacity=".9"/></svg><span id="logoTxt">जिज्ञासा</span></a>
     <button class="ib" id="sbtn" aria-expanded="false" aria-controls="sbar"><span class="sr" id="sbtnL">खोजें</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
     <div class="lsw" role="group" aria-label="Language / भाषा"><button data-ui="hi" lang="hi">हिंदी</button><button data-ui="en" lang="en">EN</button></div>
   </div>
@@ -268,8 +268,8 @@ const hiVids = c => c.videos.filter(v => v.lang === 'hi');
 const vids = c => st.hiOnly ? hiVids(c) : c.videos;
 const chDone = c => c.videos.some(v => seen(v.id));
 const canSpeak = 'speechSynthesis' in window;
-const hue = c => c.sub === 'maths' ? 232 + (c.n * 19) % 46 : 162 + (c.n * 23) % 46;
-const grad = c => `background:linear-gradient(140deg,hsl(${hue(c)} 68% 52%),hsl(${hue(c) + 28} 70% 40%))`;
+const hue = c => c.sub === 'maths' ? 16 + (c.n * 7) % 24 : 336 + (c.n * 7) % 20;
+const grad = c => `background:linear-gradient(140deg,hsl(${hue(c)} 82% 60%),hsl(${hue(c) - 10} 72% 44%))`;
 const art = (c, id, label) => `<div class="art" style="${grad(c)}">${PAT[c.sub]}<span class="no">${c.n}</span>${id ? thumb(id) : ''}${label ? `<span class="tl">${esc(label)}</span>` : ''}${chDone(c) ? '<span class="ok" aria-hidden="true">✓</span>' : ''}</div>`;
 
 function chrome() {
@@ -391,7 +391,7 @@ function firstRun() {
   const box = document.getElementById('first');
   if (st.ui) { box.innerHTML = ''; return; }
   box.innerHTML = `<div class="first" role="dialog" aria-modal="true" aria-labelledby="fh"><div class="in">
-    <svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#fff"/><circle cx="24" cy="21" r="11" fill="#ffc12e"/><path d="M21 15.5v11l9-5.5z" fill="#4338ca"/><rect x="15" y="36" width="18" height="4" rx="2" fill="#4338ca" opacity=".8"/></svg>
+    <svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#fff"/><circle cx="24" cy="21" r="11" fill="#ffc12e"/><path d="M21 15.5v11l9-5.5z" fill="#c2521d"/><rect x="15" y="36" width="18" height="4" rx="2" fill="#c2521d" opacity=".8"/></svg>
     <div class="nm">जिज्ञासा</div><div class="mean">Jigyasa · curiosity</div>
     <h1 id="fh">भाषा चुनें · Choose language</h1>
     <button data-pick="hi" lang="hi">हिंदी<small>बटन और सार हिंदी में</small></button>
