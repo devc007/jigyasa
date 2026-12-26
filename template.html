@@ -4,148 +4,191 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jigyasa</title>
+<meta name="claude:search" content="Jigyasa (जिज्ञासा, curiosity) is a phone-first study video app for Class 9 and 10 students who think in Hindi. The whole interface switches between Hindi and English. Students pick class and subject on big coloured tiles, browse colourful chapter cards with progress, and open a chapter to watch a picked YouTube video, read a short summary and learn key English words with Hindi meanings and a speaker button.">
 <meta name="description" content="Picked YouTube videos for every Class 9 and 10 NCERT Maths and Science chapter, with Hindi and English help.">
-<meta name="claude:search" content="Jigyasa (जिज्ञासा, curiosity) is a phone-first study video app for Class 9 and 10 students who think in Hindi. The whole interface switches between Hindi and English. Students pick class and subject, see a chapter list with progress, and open a chapter to watch a picked YouTube video, read a short summary in Hindi or English, and learn key English words with Hindi meanings and a button to hear each word spoken.">
-<meta name="theme-color" content="#1b1f5e">
+<meta name="theme-color" content="#4338ca">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f5f6fb,#0b0e24);--card:light-dark(#fff,#151937);--soft:light-dark(#eef0fa,#1e2348);
---ink:light-dark(#141838,#eef0ff);--muted:light-dark(#585e86,#a9aed6);--line:light-dark(#e1e4f2,#272c5a);
---brand:#1b1f5e;--acc:#ffb000;--accInk:#1b1f5e;
---hi:light-dark(#a8380a,#ffb27a);--hg:light-dark(#1d4ed8,#9cc0ff);--ok:light-dark(#0f7a3d,#5fdc93);
---r:18px;--sh:0 1px 2px #0000000d,0 4px 14px #1b1f5e0f}
+:root{color-scheme:light;--bg:#f4f5fb;--card:#ffffff;--soft:#eceefa;--ink:#151837;--muted:#5d6288;--line:#e3e6f3;--brand:#4338ca;--hi:#b4410f;--hg:#1d4ed8;--ok:#0f8a46;
+
+
+--sun:#ffc12e;--sunInk:#2b2100;
+--m1:#4f46e5;--m2:#7c3aed;--s1:#0d9488;--s2:#0284c7;
+
+--r:20px;--sh:0 1px 2px #0f12300a,0 8px 24px -10px #0f123026;
+--head:"Baloo 2",Hind,"Noto Sans Devanagari",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1022;--card:#171a33;--soft:#222647;--ink:#eef0ff;--muted:#a7acd2;--line:#2a2e55;--brand:#8b85ff;--hi:#ffb184;--hg:#9cc0ff;--ok:#55d98d;}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1022;--card:#171a33;--soft:#222647;--ink:#eef0ff;--muted:#a7acd2;--line:#2a2e55;--brand:#8b85ff;--hi:#ffb184;--hg:#9cc0ff;--ok:#55d98d;}
+
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.15;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0;font-weight:800}
 a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.top{background:var(--brand);color:#fff;position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
-.top .in{max-width:1180px;margin:0 auto;padding:8px 14px;display:flex;gap:10px;align-items:center}
-.logo{font:800 24px/1 "Baloo 2";text-decoration:none;display:flex;gap:8px;align-items:center;white-space:nowrap;margin-right:auto}
-.logo i{width:30px;height:22px;border-radius:7px;background:var(--acc);display:grid;place-items:center;flex:none}
-.logo i:after{content:"";border-left:9px solid var(--brand);border-block:6px solid transparent;margin-left:2px}
-.logo b{color:var(--acc)}
-.ib{width:44px;height:44px;border-radius:12px;border:0;background:#ffffff1a;color:#fff;display:grid;place-items:center;flex:none}
-.ib svg{width:22px;height:22px}
-.lsw{display:flex;background:#ffffff1a;border-radius:12px;padding:3px;flex:none}
-.lsw button{border:0;background:none;color:#fff;min-height:38px;min-width:44px;padding:0 10px;border-radius:9px;font-weight:700;font-size:15px}
-.lsw button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
-.sbar{max-width:1180px;margin:0 auto;padding:0 14px 10px;display:none}
-.sbar.open{display:block}
-.sbar input{width:100%;min-height:46px;font-size:17px;padding:8px 16px;border-radius:14px;border:0;background:#fff;color:#141838}
-main{max-width:1180px;margin:0 auto;padding:16px 14px 40px}
-.hello h1{font-size:clamp(26px,6vw,38px)}
-.hello p{margin:4px 0 14px;color:var(--muted)}
-.tabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:4px 18px;font-weight:700;font-size:16px}
-.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
-@media(prefers-color-scheme:dark){.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}}
-.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:4px 0 14px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:var(--card);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo svg{width:36px;height:36px;flex:none}
+.logo span{font:800 25px/1 var(--head);color:var(--brand);padding-top:3px}
+.ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;color:var(--ink)}
+.ib svg{width:21px;height:21px}
+.lsw{display:flex;background:var(--soft);border-radius:14px;padding:3px;flex:none}
+.lsw button{border:0;background:none;min-height:38px;min-width:46px;padding:0 10px;border-radius:11px;font-weight:600;font-size:15px;color:var(--muted)}
+.lsw button[aria-pressed=true]{background:var(--brand);color:#fff}
+.sbar{display:none;padding-bottom:12px}.sbar.open{display:block}
+.sbar input{width:100%;min-height:48px;font-size:17px;padding:8px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
+.sbar input:focus{border-color:var(--brand);outline:0}
+
+main{padding-block:18px 48px}
+
+/* home */
+.hello{margin:6px 0 16px}
+.hello h1{font-size:clamp(30px,7vw,44px)}
+.hello p{margin:4px 0 0;color:var(--muted)}
+.cls{display:inline-flex;background:var(--soft);border-radius:16px;padding:4px;margin:0 0 14px}
+.cls button{border:0;background:none;min-height:42px;padding:0 20px;border-radius:12px;font-weight:600;color:var(--muted)}
+.cls button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+.sub{position:relative;overflow:hidden;border:0;border-radius:var(--r);padding:16px;min-height:132px;text-align:start;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;box-shadow:var(--sh);opacity:.62;transition:opacity .15s,transform .15s}
+.sub[data-v=maths]{background:linear-gradient(140deg,var(--m1),var(--m2))}
+.sub[data-v=science]{background:linear-gradient(140deg,var(--s1),var(--s2))}
+.sub[aria-pressed=true]{opacity:1;outline:3px solid var(--sun);outline-offset:3px}
+.sub svg{position:absolute;right:-10px;top:-8px;width:96px;height:96px;opacity:.35}
+.sub b{font:800 clamp(22px,5vw,28px)/1.1 var(--head);position:relative}
+.sub small{font-size:14px;opacity:.92;position:relative}
+.sub .bar{background:#ffffff40;margin-top:8px}.sub .bar i{background:#fff}
+.bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:var(--ok)}
+.cont{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:var(--r);padding:10px 12px 10px 10px;margin:0 0 22px;text-decoration:none;box-shadow:var(--sh);border:1px solid var(--line)}
+.cont .art{width:120px;flex:none;border-radius:14px}
+.cont .tx{flex:1}
+.cont small{display:block;color:var(--muted);font-size:14px}
+.cont strong{display:block;line-height:1.3;font-weight:600}
+.go{width:46px;height:46px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none}
+.go:after{content:"";border-left:13px solid var(--sunInk);border-block:8px solid transparent;margin-left:4px}
+.sh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin:0 0 12px}
+.sh h2{font-size:24px}
+.sh h2 small{font:500 15px Hind;color:var(--muted);margin-left:6px}
 .tog{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);cursor:pointer;min-height:44px}
-.tog input{appearance:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;margin:0;flex:none;cursor:pointer}
-.tog input:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .15s}
-.tog input:checked{background:var(--ok)}.tog input:checked:after{left:21px}
-.prog{flex:1 1 220px;max-width:360px}
-.prog small{color:var(--muted);font-size:14px}
-.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
-.bar i{display:block;height:100%;background:var(--ok);border-radius:inherit}
-.cont{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;margin:0 0 16px;text-decoration:none;box-shadow:var(--sh)}
-.cont .th{width:112px;flex:none;border-radius:12px}
-.cont small{color:var(--muted);display:block;font-size:14px}
-.cont strong{display:block;line-height:1.3}
-.cont .go{margin-left:auto;width:44px;height:44px;border-radius:50%;background:var(--acc);display:grid;place-items:center;flex:none}
-.cont .go:after{content:"";border-left:12px solid var(--accInk);border-block:8px solid transparent;margin-left:3px}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;list-style:none;margin:0;padding:0}
-.ch{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;text-decoration:none;min-height:76px;box-shadow:var(--sh)}
-.ch:hover{border-color:var(--brand)}
-.num{width:44px;height:44px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font:800 20px/1 "Baloo 2";flex:none}
-.ch.done .num{background:#0f7a3d;color:#fff}
-.ch .t{flex:1}
-.ch strong{display:block;line-height:1.3;font-size:17px}
-.ch small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
-.ch .meta{margin-top:3px}
-.arrow{color:var(--muted);font-size:22px;flex:none}
-.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 9px;border:1px solid currentColor;line-height:20px;white-space:nowrap}
-.pill.hi{color:var(--hi)}.pill.hinglish{color:var(--hg)}.pill.unknown{color:var(--muted)}
-.pill.star{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
-.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;margin:0}
-.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none;font-weight:700;color:var(--muted);margin:-6px 0 4px}
-.chead h1{font-size:clamp(24px,5.5vw,34px)}
-.chead p{margin:2px 0 12px;color:var(--muted);font-size:15px}
-.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:22px;align-items:start}
+.tog input{appearance:none;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;margin:0;flex:none;cursor:pointer}
+.tog input:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .15s}
+.tog input:checked{background:#0f8a46}.tog input:checked:after{left:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;list-style:none;margin:0;padding:0}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.card{display:flex;flex-direction:column;height:100%;background:var(--card);border-radius:var(--r);overflow:hidden;text-decoration:none;box-shadow:var(--sh);border:1px solid var(--line);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px)}
+.card .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.card strong{font-weight:600;line-height:1.3;font-size:16px}
+.card small{color:var(--muted);font-size:13px;line-height:1.35}
+.card .ft{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:6px}
+.card.dim{opacity:.55}
+.art{aspect-ratio:16/9;position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;isolation:isolate}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.art .pat{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
+.art .no{position:relative;font:800 clamp(34px,9vw,46px)/1 var(--head);text-shadow:0 2px 12px #0003}
+.art .tl{position:absolute;left:8px;top:8px;z-index:2;font-size:12px;font-weight:600;background:#0007;color:#fff;border-radius:99px;padding:1px 9px}
+.art .ok{position:absolute;right:8px;top:8px;z-index:2;width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--sunInk);display:grid;place-items:center;font-weight:800;font-size:14px}
+.pill{display:inline-flex;align-items:center;font-size:12px;font-weight:600;border-radius:999px;padding:0 9px;line-height:22px;white-space:nowrap;background:var(--soft);color:var(--muted)}
+.pill.hi{background:var(--soft);background:color-mix(in srgb,var(--hi) 14%,transparent);color:var(--hi)}
+.pill.hinglish{background:var(--soft);background:color-mix(in srgb,var(--hg) 14%,transparent);color:var(--hg)}
+.pill.star{background:var(--sun);color:var(--sunInk)}
+.note{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px dashed var(--line);border-radius:var(--r);padding:16px;margin:18px 0 12px}
+.note svg{width:40px;height:40px;flex:none;color:var(--brand)}
+.note p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.note strong{font-weight:600}
+
+/* chapter */
+.band{color:#fff;padding:14px 0 76px;margin-top:-18px}
+.band.maths{background:linear-gradient(140deg,var(--m1),var(--m2))}
+.band.science{background:linear-gradient(140deg,var(--s1),var(--s2))}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;text-decoration:none;font-weight:600;color:#fff;opacity:.92}
+.band .chip{display:inline-block;background:#ffffff26;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:500;margin:4px 0 8px}
+.band h1{font-size:clamp(28px,6.5vw,42px)}
+.band p{margin:4px 0 0;opacity:.88}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,370px);gap:24px;align-items:start;margin-top:-60px}
 @media(max-width:920px){.watch{grid-template-columns:minmax(0,1fr)}}
-.player{aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden;position:relative}
-@media(max-width:600px){.player{border-radius:12px;margin:0 -6px}}
+.player{aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden;position:relative;box-shadow:0 16px 40px -14px #0008}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.cover{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:linear-gradient(135deg,#1b1f5e,#3a3fa8);display:grid;place-items:center;color:#fff;text-decoration:none}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
-.play{position:relative;width:74px;height:74px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 6px 24px #0006}
-.play:after{content:"";border-left:24px solid var(--accInk);border-block:15px solid transparent;margin-left:6px}
-.hint{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,#000c);font-size:14px;text-align:start}
-.vt{font:700 19px/1.3 Mukta;margin:12px 0 6px}
-.vmeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:var(--muted);font-size:15px}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:16px}
-.btn.on{background:#0f7a3d;color:#fff;border-color:transparent}
-.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;margin:18px 0 12px;position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:5}
-.seg button{flex:1;border:0;background:none;min-height:42px;border-radius:10px;font-weight:700;font-size:16px;color:var(--muted)}
-.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
-@media(min-width:921px){.seg{display:none}.pane{display:block!important}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px;box-shadow:var(--sh)}
-.box h2{font-size:22px;margin:0 0 8px}
+.cover{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;display:grid;place-items:center;color:#fff;text-decoration:none}
+.cover.maths{background:linear-gradient(140deg,#312e81,var(--m2))}.cover.science{background:linear-gradient(140deg,#134e4a,var(--s2))}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.cover .pat{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+.play{position:relative;width:78px;height:78px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 8px 28px #0007}
+.play:after{content:"";border-left:25px solid var(--sunInk);border-block:15px solid transparent;margin-left:7px}
+.hint{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:linear-gradient(transparent,#000b);font-size:14px;text-align:start}
+.vt{font:600 20px/1.3 Hind;margin:14px 0 6px}
+.vmeta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;color:var(--muted);font-size:15px}
+.vmeta .ch{margin-right:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.btn{min-height:46px;padding:8px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:16px}
+.btn.on{background:#0f8a46;color:#fff;border-color:transparent}
+.btn svg{width:18px;height:18px}
+.tabs{display:flex;background:var(--soft);border-radius:16px;padding:4px;margin:20px 0 14px;position:sticky;top:calc(70px + env(safe-area-inset-top));z-index:5}
+.tabs button{flex:1;border:0;background:none;min-height:44px;border-radius:12px;font-weight:600;font-size:16px;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+@media(min-width:921px){.tabs{display:none}.pane{display:block!important}aside{padding-top:60px}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:0 0 14px;box-shadow:var(--sh)}
+.box h2{font-size:22px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.box h2 i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--brand);flex:none}
+.box h2 i svg{width:19px;height:19px}
 .box p{margin:0}
-.flip{background:none;border:0;padding:0;margin:10px 0 0;color:var(--hg);font-weight:700;font-size:15px;min-height:36px;text-decoration:underline;text-underline-offset:3px}
-.vlist{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
-.mini{display:grid;grid-template-columns:128px minmax(0,1fr);gap:10px;text-decoration:none;padding:6px;border-radius:14px;align-items:start}
-.mini[aria-current=true]{background:var(--soft);outline:2px solid var(--acc)}
-.mini .th{border-radius:10px}
-.mini strong{font-size:15px;line-height:1.3;display:block;font-weight:600}
-.mini small{color:var(--muted);font-size:13px;display:block;margin:2px 0 3px}
-.th{aspect-ratio:16/9;position:relative;background:linear-gradient(135deg,#1b1f5e,#3a3fa8);overflow:hidden;display:grid;place-items:center}
-.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.th .n{font:800 34px/1 "Baloo 2";color:#ffffff40}
-.th .dn{position:absolute;right:6px;top:6px;background:#0f7a3d;color:#fff;font-size:12px;font-weight:700;padding:0 7px;border-radius:999px}
-.words{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.words li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:12px;background:var(--soft)}
-.words .w{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px}
-.words b{font-weight:700}
-.say{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
-.say svg{width:20px;height:20px}
-.tip{font-size:14px;color:var(--muted);margin:10px 0 0}
+.flip{background:none;border:0;padding:0;margin:12px 0 0;color:var(--brand);font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.vlist{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
+.mini{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;text-decoration:none;padding:6px;border-radius:16px;align-items:start}
+.mini[aria-current=true]{background:var(--soft);outline:2px solid var(--brand)}
+.mini .art{border-radius:12px}.mini .art .no{font-size:28px}
+.mini strong{font-size:15px;line-height:1.35;display:block;font-weight:600}
+.mini small{color:var(--muted);font-size:13px;display:block;margin:2px 0 4px}
+.words{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.words li{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:16px;background:var(--soft)}
+.words .w{flex:1}
+.words b{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.words span{display:block;color:var(--muted);font-size:15px;line-height:1.35}
+.say{width:46px;height:46px;border-radius:14px;border:0;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
+.say svg{width:21px;height:21px}
+.tip{font-size:14px;color:var(--muted);margin:12px 0 0}
 .nav2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
-.nav2 a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none;line-height:1.3;min-height:60px}
-.nav2 small{display:block;color:var(--muted);font-size:13px}
+.nav2 a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;line-height:1.3;box-shadow:var(--sh);font-weight:600;font-size:15px}
+.nav2 small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-bottom:2px}
 .nav2 .next{text-align:end}
-.first{position:fixed;inset:0;z-index:50;background:var(--brand);color:#fff;display:grid;place-items:center;padding:24px}
-.first .in{max-width:420px;width:100%;text-align:center}
-.first h1{font-size:34px;margin:14px 0 6px}
-.first p{margin:0 0 24px;color:#d6d9ff}
-.first button{display:block;width:100%;min-height:64px;margin:0 0 12px;border-radius:16px;border:0;background:#fff;color:#141838;font:700 22px/1.2 Mukta;padding:10px}
-.first button small{display:block;font-size:14px;font-weight:400;color:#585e86}
-.first .logo{justify-content:center;margin:0;font-size:30px}
-footer{max-width:1180px;margin:0 auto;padding:16px 14px calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+/* first run */
+.first{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#4338ca,#7c3aed 60%,#0d9488);color:#fff;display:grid;place-items:center;padding:24px;overflow:auto}
+.first .in{max-width:400px;width:100%;text-align:center}
+.first .mk{width:84px;height:84px;margin:0 auto 10px}
+.first .nm{font:800 46px/1 var(--head)}
+.first .mean{opacity:.85;margin:4px 0 26px;font-size:15px}
+.first h1{font-size:24px;margin:0 0 14px;font-weight:700}
+.first button{display:block;width:100%;min-height:68px;margin:0 0 12px;border-radius:18px;border:0;background:#fff;color:#151837;font:700 22px/1.2 var(--head);padding:12px;box-shadow:0 10px 30px -10px #0006}
+.first button small{display:block;font:400 14px Hind;color:#5d6288;margin-top:2px}
+.first p{font-size:14px;opacity:.85;margin:10px 0 0}
+
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-block:18px calc(28px + env(safe-area-inset-bottom))}
 footer p{margin:0 0 6px;max-width:85ch}
-@media(prefers-reduced-motion:no-preference){.ch,.chip,.seg button{transition:border-color .15s,background .15s}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="in">
-    <a class="logo" href="#home"><i></i><span id="logoTxt"><b>जिज्ञासा</b></span></a>
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Jigyasa"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#4338ca"/><circle cx="24" cy="21" r="11" fill="#ffc12e"/><path d="M21 15.5v11l9-5.5z" fill="#4338ca"/><rect x="15" y="36" width="18" height="4" rx="2" fill="#fff" opacity=".9"/></svg><span id="logoTxt">जिज्ञासा</span></a>
     <button class="ib" id="sbtn" aria-expanded="false" aria-controls="sbar"><span class="sr" id="sbtnL">खोजें</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
-    <div class="lsw" role="group" aria-label="Language / भाषा"><button data-ui="hi" lang="hi">हिं</button><button data-ui="en" lang="en">EN</button></div>
+    <div class="lsw" role="group" aria-label="Language / भाषा"><button data-ui="hi" lang="hi">हिंदी</button><button data-ui="en" lang="en">EN</button></div>
   </div>
-  <form class="sbar" id="sbar" role="search"><input id="q" type="search" autocomplete="off"></form>
+  <form class="sbar wrap" id="sbar" role="search"><input id="q" type="search" autocomplete="off"></form>
 </header>
-<main id="app"><p>…</p></main>
-<footer id="foot"></footer>
+<main id="app"><p class="wrap">…</p></main>
+<footer><div class="wrap" id="foot"></div></footer>
 <div id="first"></div>
 <script>
 const DATA = /*DATA*/null;
@@ -153,36 +196,57 @@ const DATA = /*DATA*/null;
 const T = {
  hi: {
   search:'खोजें', searchPh:'अध्याय या शब्द खोजें: प्रकाश, Light, त्रिभुज…',
-  hello:'आज क्या पढ़ना है?', helloSub:'कक्षा और विषय चुनें, फिर अध्याय पर टैप करें।',
-  cls:n=>'कक्षा '+n, maths:'गणित', science:'विज्ञान', ch:n=>'अध्याय '+n,
-  onlyHi:'सिर्फ़ हिंदी माध्यम वीडियो', done:(a,b)=>`${b} में से ${a} अध्याय देखे`,
-  cont:'जहाँ छोड़ा था, वहीं से', vids:n=>n+' वीडियो', noVid:'अभी वीडियो नहीं', noHiVid:'हिंदी माध्यम वीडियो नहीं',
-  hi:'हिंदी माध्यम', hinglish:'हिंदी + अंग्रेज़ी', unknown:'भाषा पता नहीं', hiAvail:'हिंदी माध्यम भी है',
+  hello:'आज क्या सीखना है?', helloSub:'कक्षा और विषय चुनें, फिर किसी अध्याय पर टैप करें।',
+  cls:n=>'कक्षा '+n, maths:'गणित', science:'विज्ञान', ch:n=>'अध्याय '+n, chs:'अध्याय',
+  onlyHi:'सिर्फ़ हिंदी माध्यम', subDone:(a,b)=>`${b} में से ${a} पूरे`,
+  cont:'जहाँ छोड़ा था, वहीं से शुरू करें', vids:n=>n+' वीडियो', noVid:'अभी वीडियो नहीं', noHiVid:'हिंदी माध्यम नहीं',
+  hi:'हिंदी माध्यम', hinglish:'हिंदी + अंग्रेज़ी', unknown:'भाषा पता नहीं',
+  noHiH:n=>`${n} अध्यायों के लिए अभी हिंदी माध्यम वीडियो नहीं मिला`, noHiP:'इनके वीडियो हिंदी और अंग्रेज़ी मिलाकर पढ़ाते हैं। ऊपर का स्विच बंद करके सारे वीडियो देखें।',
   back:'सभी अध्याय', tVideos:'वीडियो', tSum:'सार', tWords:'शब्द',
-  start:'यहाँ से शुरू करें', play:'वीडियो चलाएँ', openYt:'YouTube पर खोलें ↗', previewHint:'इस प्रीव्यू में वीडियो YouTube पर खुलेगा। अपनी वेबसाइट पर डालने के बाद यहीं चलेगा।',
-  mark:'देख लिया, निशान लगाएँ', marked:'✓ देख लिया', more:'इस अध्याय के वीडियो',
-  sumH:'इस अध्याय में', flipTo:'Read in English', wordsH:'ज़रूरी अंग्रेज़ी शब्द', wordsTip:'वीडियो में ये अंग्रेज़ी शब्द आएँगे। 🔊 दबाकर सुनें कि इन्हें कैसे बोलते हैं।',
-  hear:w=>`"${w}" सुनें`, prev:'‹ पिछला अध्याय', next:'अगला अध्याय ›', course:'हिंदी माध्यम पूरा कोर्स', playlist:'प्लेलिस्ट खोलें ↗',
-  results:q=>`“${q}” के नतीजे`, found:n=>n+' अध्याय मिले', none:'कुछ नहीं मिला। हिंदी या अंग्रेज़ी में अध्याय का नाम लिखकर देखें।', unchecked:'अभी जाँचा नहीं',
+  start:'यहाँ से शुरू करें', play:'वीडियो चलाएँ', openYt:'YouTube पर खोलें', previewHint:'इस प्रीव्यू में वीडियो YouTube पर खुलेगा। अपनी वेबसाइट पर डालने के बाद यहीं चलेगा।',
+  mark:'देख लिया', marked:'देख लिया ✓', more:'इस अध्याय के वीडियो',
+  sumH:'इस अध्याय में क्या है', flipTo:'Read in English', wordsH:'ज़रूरी अंग्रेज़ी शब्द', wordsTip:'ये शब्द वीडियो में आएँगे। स्पीकर दबाकर सुनें कि इन्हें कैसे बोलते हैं।',
+  hear:w=>`"${w}" सुनें`, prev:'पिछला अध्याय', next:'अगला अध्याय', course:'हिंदी माध्यम पूरा कोर्स', playlist:'प्लेलिस्ट खोलें',
+  results:q=>`“${q}” के नतीजे`, found:n=>n+' अध्याय मिले', noneH:'कुछ नहीं मिला', none:'अध्याय का नाम हिंदी या अंग्रेज़ी में लिखकर देखें, जैसे “त्रिभुज” या “Light”।', unchecked:'अभी जाँचा नहीं',
   foot:['वीडियो YouTube के अपने प्लेयर में चलते हैं। हम कोई वीडियो कॉपी नहीं करते, सिर्फ़ हर अध्याय के लिए अच्छे वीडियो चुनते हैं।','भाषा का टैग चैनल और वीडियो के नाम से लगाया गया अनुमान है। सार अध्याय के विषय से लिखा गया है। कक्षा 9 के अध्याय 2026-27 की नई NCERT किताबों (गणित मंजरी, Exploration) से हैं।'],
-  logo:'<b>जिज्ञासा</b>'
+  logo:'जिज्ञासा'
  },
  en: {
   search:'Search', searchPh:'Search a chapter or word: Light, प्रकाश, Triangles…',
-  hello:'What do you want to study today?', helloSub:'Pick your class and subject, then tap a chapter.',
-  cls:n=>'Class '+n, maths:'Maths', science:'Science', ch:n=>'Chapter '+n,
-  onlyHi:'Only Hindi-medium videos', done:(a,b)=>`${a} of ${b} chapters watched`,
-  cont:'Continue where you left off', vids:n=>n+(n===1?' video':' videos'), noVid:'No video yet', noHiVid:'No Hindi-medium video',
-  hi:'Hindi medium', hinglish:'Hindi + English', unknown:'Language not known', hiAvail:'Hindi medium too',
+  hello:'What will you learn today?', helloSub:'Pick your class and subject, then tap a chapter.',
+  cls:n=>'Class '+n, maths:'Maths', science:'Science', ch:n=>'Chapter '+n, chs:'Chapters',
+  onlyHi:'Hindi medium only', subDone:(a,b)=>`${a} of ${b} done`,
+  cont:'Continue where you left off', vids:n=>n+(n===1?' video':' videos'), noVid:'No video yet', noHiVid:'No Hindi medium',
+  hi:'Hindi medium', hinglish:'Hindi + English', unknown:'Language not known',
+  noHiH:n=>`No Hindi-medium video yet for ${n} chapters`, noHiP:'Their videos teach in a mix of Hindi and English. Turn off the switch above to see every video.',
   back:'All chapters', tVideos:'Videos', tSum:'Summary', tWords:'Words',
-  start:'Start here', play:'Play video', openYt:'Open on YouTube ↗', previewHint:'In this preview the video opens on YouTube. On your own website it plays right here.',
-  mark:'Mark as watched', marked:'✓ Watched', more:'Videos for this chapter',
-  sumH:'In this chapter', flipTo:'हिंदी में पढ़ें', wordsH:'Key English words', wordsTip:'These English words come up in the video. Tap 🔊 to hear how they sound.',
-  hear:w=>`Hear "${w}"`, prev:'‹ Previous chapter', next:'Next chapter ›', course:'Full Hindi-medium course', playlist:'Open playlist ↗',
-  results:q=>`Results for “${q}”`, found:n=>n+(n===1?' chapter found':' chapters found'), none:'Nothing found. Try the chapter name in Hindi or English.', unchecked:'not checked yet',
+  start:'Start here', play:'Play video', openYt:'Open on YouTube', previewHint:'In this preview the video opens on YouTube. On your own website it plays right here.',
+  mark:'Mark watched', marked:'Watched ✓', more:'Videos for this chapter',
+  sumH:"What's in this chapter", flipTo:'हिंदी में पढ़ें', wordsH:'Key English words', wordsTip:'These words come up in the video. Tap the speaker to hear how they sound.',
+  hear:w=>`Hear "${w}"`, prev:'Previous chapter', next:'Next chapter', course:'Full Hindi-medium course', playlist:'Open playlist',
+  results:q=>`Results for “${q}”`, found:n=>n+(n===1?' chapter found':' chapters found'), noneH:'Nothing found', none:'Try the chapter name in Hindi or English, like “Triangles” or “प्रकाश”.', unchecked:'not checked yet',
   foot:['Videos play in YouTube’s own player. We copy no videos; we only pick good ones for each chapter.','Language tags are a guess from the channel and video title. Summaries describe the chapter. Class 9 chapters follow the new 2026-27 NCERT books (Ganita Manjari, Exploration).'],
-  logo:'<b>Jigyasa</b>'
+  logo:'Jigyasa'
  }
+};
+const ICON = {
+ maths:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30h28M28 16v28M60 24l22 22M82 24 60 46M18 74h26M58 62h26M58 76h26"/></svg>',
+ science:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6"><circle cx="50" cy="50" r="7" fill="currentColor"/><ellipse cx="50" cy="50" rx="40" ry="15"/><ellipse cx="50" cy="50" rx="40" ry="15" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="40" ry="15" transform="rotate(120 50 50)"/></svg>'
+};
+const PAT = {
+ maths:'<svg class="pat" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 14h16M20 6v16M130 70h16M138 62v16M118 10l14 14M132 10l-14 14"/><circle cx="34" cy="70" r="11"/><path d="M96 54l14 24H82z"/><path d="M62 16h18M62 24h18"/></svg>',
+ science:'<svg class="pat" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v16L12 46h28L28 24V8"/><circle cx="130" cy="22" r="5"/><ellipse cx="130" cy="22" rx="20" ry="7"/><ellipse cx="130" cy="22" rx="20" ry="7" transform="rotate(60 130 22)"/><path d="M80 82c-14-6-18-22-6-34 6 14 16 18 6 34zM74 48c4 12 6 22 6 34"/><circle cx="140" cy="74" r="4"/><circle cx="20" cy="76" r="6"/></svg>'
+};
+const IC = {
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+ abc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 8 6l4 12M5.5 14h5M15 6h3a2.5 2.5 0 0 1 0 5h-3zM15 11h3.5a2.5 2.5 0 0 1 0 5H15z"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>',
+ speak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+ swap:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>',
+ ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>',
+ info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'
 };
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -200,60 +264,63 @@ const slug = c => `c${c.cls}-${c.sub}-${c.n}`;
 const byKey = {}; for (const c of DATA.chapters) byKey[slug(c)] = c;
 const name = c => st.ui === 'en' ? c.en : c.hi;
 const other = c => st.ui === 'en' ? c.hi : c.en;
-const vids = c => c.videos.filter(v => !st.hiOnly || v.lang === 'hi');
+const hiVids = c => c.videos.filter(v => v.lang === 'hi');
+const vids = c => st.hiOnly ? hiVids(c) : c.videos;
 const chDone = c => c.videos.some(v => seen(v.id));
-const speaker = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const canSpeak = 'speechSynthesis' in window;
+const hue = c => c.sub === 'maths' ? 232 + (c.n * 19) % 46 : 162 + (c.n * 23) % 46;
+const grad = c => `background:linear-gradient(140deg,hsl(${hue(c)} 68% 52%),hsl(${hue(c) + 28} 70% 40%))`;
+const art = (c, id, label) => `<div class="art" style="${grad(c)}">${PAT[c.sub]}<span class="no">${c.n}</span>${id ? thumb(id) : ''}${label ? `<span class="tl">${esc(label)}</span>` : ''}${chDone(c) ? '<span class="ok" aria-hidden="true">✓</span>' : ''}</div>`;
 
 function chrome() {
   const L = t();
   document.documentElement.lang = st.ui === 'en' ? 'en' : 'hi';
-  document.getElementById('logoTxt').innerHTML = L.logo;
+  document.getElementById('logoTxt').textContent = L.logo;
   document.getElementById('sbtnL').textContent = L.search;
   const q = document.getElementById('q'); q.placeholder = L.searchPh; q.setAttribute('aria-label', L.search);
   document.querySelectorAll('.lsw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ui === (st.ui || 'hi'))));
   document.getElementById('foot').innerHTML = L.foot.map(p => `<p>${esc(p)}</p>`).join('');
 }
-function chips(k, opts) {
-  return `<div class="tabs" role="group">${opts.map(([v, l]) => `<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${st[k] === v}">${esc(l)}</button>`).join('')}</div>`;
+function card(c) {
+  const L = t(), vs = vids(c), dim = st.hiOnly && !vs.length;
+  const first = vs[0] || c.videos[0];
+  const href = vs.length ? `#${slug(c)}-${c.videos.indexOf(vs[0]) + 1}` : `#${slug(c)}`;
+  return `<li><a class="card${dim ? ' dim' : ''}" href="${href}">
+    ${art(c, first && first.id, L.ch(c.n))}
+    <div class="b"><strong>${esc(name(c))}</strong><small>${esc(other(c))}</small>
+    <div class="ft"><span class="pill">${esc(vs.length ? L.vids(vs.length) : (st.hiOnly ? L.noHiVid : L.noVid))}</span>${!st.hiOnly && hiVids(c).length ? `<span class="pill hi">${esc(L.hi)}</span>` : ''}</div></div></a></li>`;
 }
-function chRow(c) {
-  const L = t(), vs = vids(c), hasHi = c.videos.some(v => v.lang === 'hi');
-  const info = vs.length ? L.vids(vs.length) : (st.hiOnly ? L.noHiVid : L.noVid);
-  const target = vs.length ? `#${slug(c)}-${c.videos.indexOf(vs[0]) + 1}` : `#${slug(c)}`;
-  return `<li><a class="ch ${chDone(c) ? 'done' : ''}" href="${target}">
-    <span class="num">${chDone(c) ? '✓' : c.n}</span>
-    <span class="t"><strong>${esc(name(c))}</strong><small>${esc(other(c))}</small>
-    <small class="meta">${esc(info)}${hasHi && !st.hiOnly ? ` · <span class="pill hi">${esc(L.hiAvail)}</span>` : ''}</small></span>
-    <span class="arrow" aria-hidden="true">›</span></a></li>`;
+function subTile(k) {
+  const L = t(), cs = DATA.chapters.filter(c => c.cls === st.cls && c.sub === k), nd = cs.filter(chDone).length;
+  return `<button class="sub" data-k="sub" data-v="${k}" aria-pressed="${st.sub === k}">${ICON[k]}<b>${esc(L[k])}</b><small>${esc(L.subDone(nd, cs.length))}</small><div class="bar"><i style="width:${cs.length ? Math.round(100 * nd / cs.length) : 0}%"></i></div></button>`;
 }
 function home() {
   const L = t();
   const cs = DATA.chapters.filter(c => c.cls === st.cls && c.sub === st.sub);
-  const nd = cs.filter(chDone).length;
   const last = st.last && byKey[st.last.ch], lv = last && last.videos[st.last.v];
-  app.innerHTML = `
+  const has = st.hiOnly ? cs.filter(c => hiVids(c).length) : cs, rest = st.hiOnly ? cs.filter(c => !hiVids(c).length) : [];
+  app.innerHTML = `<div class="wrap">
     <div class="hello"><h1>${esc(L.hello)}</h1><p>${esc(L.helloSub)}</p></div>
-    ${lv ? `<a class="cont" href="#${st.last.ch}-${st.last.v + 1}"><div class="th">${thumb(lv.id)}<span class="n">${last.n}</span></div><div><small>${esc(L.cont)}</small><strong>${esc(name(last))}</strong><small>${esc(L.cls(last.cls))} · ${esc(L[last.sub])}</small></div><span class="go" aria-hidden="true"></span></a>` : ''}
-    ${chips('cls', [['9', L.cls(9)], ['10', L.cls(10)]])}
-    ${chips('sub', [['maths', L.maths], ['science', L.science]])}
-    <div class="row2">
-      <div class="prog"><small>${esc(L.done(nd, cs.length))}</small><div class="bar"><i style="width:${cs.length ? Math.round(100 * nd / cs.length) : 0}%"></i></div></div>
-      <label class="tog"><input type="checkbox" id="hiOnly" ${st.hiOnly ? 'checked' : ''}>${esc(L.onlyHi)}</label>
-    </div>
-    <ul class="list">${cs.map(chRow).join('')}</ul>`;
+    <div class="cls" role="group">${['9', '10'].map(v => `<button data-k="cls" data-v="${v}" aria-pressed="${st.cls === v}">${esc(L.cls(v))}</button>`).join('')}</div>
+    <div class="subs">${subTile('maths')}${subTile('science')}</div>
+    ${lv ? `<a class="cont" href="#${st.last.ch}-${st.last.v + 1}">${art(last, lv.id)}<div class="tx"><small>${esc(L.cont)}</small><strong>${esc(name(last))}</strong><small>${esc(L.cls(last.cls))} · ${esc(L[last.sub])} · ${esc(L.ch(last.n))}</small></div><span class="go" aria-hidden="true"></span></a>` : ''}
+    <div class="sh"><h2>${esc(L.chs)}<small>${cs.length}</small></h2><label class="tog"><input type="checkbox" id="hiOnly" ${st.hiOnly ? 'checked' : ''}>${esc(L.onlyHi)}</label></div>
+    <ul class="grid">${has.map(card).join('')}</ul>
+    ${rest.length ? `<div class="note">${IC.info}<div><strong>${esc(L.noHiH(rest.length))}</strong><p>${esc(L.noHiP)}</p></div></div><ul class="grid">${rest.map(card).join('')}</ul>` : ''}
+  </div>`;
 }
 function results(q) {
   const L = t(), s = q.toLowerCase();
   const cs = DATA.chapters.filter(c => [c.hi, c.en, c.sum, c.sumEn, ...c.terms.flat()].join(' ').toLowerCase().includes(s));
-  app.innerHTML = `<div class="hello"><h1>${esc(L.results(q))}</h1><p>${esc(L.found(cs.length))}</p></div>
-    ${cs.length ? `<ul class="list">${cs.map(chRow).join('')}</ul>` : `<p class="empty">${esc(L.none)}</p>`}`;
+  app.innerHTML = `<div class="wrap"><div class="hello"><h1>${esc(L.results(q))}</h1><p>${esc(L.found(cs.length))}</p></div>
+    ${cs.length ? `<ul class="grid">${cs.map(card).join('')}</ul>` : `<div class="note">${IC.search}<div><strong>${esc(L.noneH)}</strong><p>${esc(L.none)}</p></div></div>`}</div>`;
 }
 function watch(c, vi, keepScroll) {
   const L = t(), list = c.videos;
   const same = DATA.chapters.filter(x => x.cls === c.cls && x.sub === c.sub);
   const i = same.indexOf(c), prev = same[i - 1], next = same[i + 1];
-  if (!list.length) { app.innerHTML = `<a class="back" href="#home">‹ ${esc(L.back)}</a><p class="empty">${esc(L.noVid)}</p>`; return; }
+  const band = `<div class="band ${c.sub}"><div class="wrap"><a class="back" href="#home">‹ ${esc(L.back)}</a><br><span class="chip">${esc(L.cls(c.cls))} · ${esc(L[c.sub])} · ${esc(L.ch(c.n))}</span><h1>${esc(name(c))}</h1><p>${esc(other(c))}</p></div></div>`;
+  if (!list.length) { app.innerHTML = band + `<div class="wrap"><div class="note" style="margin-top:-50px">${IC.info}<div><strong>${esc(L.noVid)}</strong></div></div></div>`; return; }
   vi = Math.min(Math.max(vi, 0), list.length - 1);
   const v = list[vi];
   st.cls = c.cls; st.sub = c.sub; st.last = {ch: slug(c), v: vi}; save();
@@ -261,44 +328,42 @@ function watch(c, vi, keepScroll) {
   const sumLangEn = (st.ui === 'en') !== !!st.sumFlip;
   const sumText = sumLangEn ? (c.sumEn || c.sum) : c.sum;
   const cover = CAN_EMBED
-    ? `<button class="cover" id="go" aria-label="${esc(L.play)}">${thumb(v.id)}<span class="play"></span></button>`
-    : `<a class="cover" href="${ytUrl(v.id)}" target="_blank" rel="noopener" aria-label="${esc(L.openYt)}"><span class="play"></span><span class="hint">${esc(L.previewHint)}</span></a>`;
+    ? `<button class="cover ${c.sub}" id="go" aria-label="${esc(L.play)}">${PAT[c.sub]}${thumb(v.id)}<span class="play"></span></button>`
+    : `<a class="cover ${c.sub}" href="${ytUrl(v.id)}" target="_blank" rel="noopener" aria-label="${esc(L.openYt)}">${PAT[c.sub]}<span class="play"></span><span class="hint">${esc(L.previewHint)}</span></a>`;
   const tab = ['videos', 'sum', 'words'].includes(st.tab) ? st.tab : 'videos';
   const pane = (id, html) => `<div class="pane" id="p-${id}" role="tabpanel" ${tab === id ? '' : 'hidden'}>${html}</div>`;
-  const videosHtml = `<div class="box"><h2>${esc(L.more)}</h2><ul class="vlist">${list.map((x, k) => `<li><a class="mini" href="#${slug(c)}-${k + 1}" aria-current="${k === vi}"><div class="th">${thumb(x.id)}<span class="n">${k + 1}</span>${seen(x.id) ? '<span class="dn">✓</span>' : ''}</div><div><strong>${esc(x.title)}</strong><small>${esc(x.channel)}</small>${k === 0 ? `<span class="pill star">${esc(L.start)}</span> ` : ''}<span class="pill ${esc(x.lang)}">${esc(L[x.lang] || x.lang)}</span></div></a></li>`).join('')}</ul></div>
-    ${course.map(p => `<div class="box"><h2>${esc(L.course)}</h2><p>${esc(p.title)}</p><p class="tip">${esc(p.channel)} · <a href="https://www.youtube.com/playlist?list=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">${esc(L.playlist)}</a></p></div>`).join('')}`;
-  const sumHtml = `<div class="box"><h2>${esc(L.sumH)}</h2><p lang="${sumLangEn ? 'en' : 'hi'}">${esc(sumText)}</p>${c.sumEn ? `<button class="flip" id="flip">${esc(sumLangEn ? T.en.flipTo : T.hi.flipTo)}</button>` : ''}</div>`;
-  const wordsHtml = `<div class="box"><h2>${esc(L.wordsH)}</h2><ul class="words">${c.terms.map((w, k) => `<li><span class="w"><b lang="en">${esc(w[0])}</b><span lang="hi">${esc(w[1])}</span></span>${canSpeak ? `<button class="say" data-say="${k}" aria-label="${esc(L.hear(w[0]))}">${speaker}</button>` : ''}</li>`).join('')}</ul><p class="tip">${esc(L.wordsTip)}</p></div>`;
-  app.innerHTML = `
-    <a class="back" href="#home">‹ ${esc(L.back)}</a>
-    <div class="chead"><h1>${esc(name(c))}</h1><p>${esc(L.cls(c.cls))} · ${esc(L[c.sub])} · ${esc(L.ch(c.n))} · ${esc(other(c))}</p></div>
+  const videosHtml = `<div class="box"><h2><i>${IC.play}</i>${esc(L.more)}</h2><ul class="vlist">${list.map((x, k) => `<li><a class="mini" href="#${slug(c)}-${k + 1}" aria-current="${k === vi}"><div class="art" style="${grad(c)}">${PAT[c.sub]}<span class="no">${k + 1}</span>${thumb(x.id)}${seen(x.id) ? '<span class="ok">✓</span>' : ''}</div><div><strong>${esc(x.title)}</strong><small>${esc(x.channel)}</small>${k === 0 ? `<span class="pill star">${esc(L.start)}</span> ` : ''}<span class="pill ${esc(x.lang)}">${esc(L[x.lang] || x.lang)}</span></div></a></li>`).join('')}</ul></div>
+    ${course.map(p => `<div class="box"><h2><i>${IC.play}</i>${esc(L.course)}</h2><p>${esc(p.title)}</p><p class="tip">${esc(p.channel)} · <a href="https://www.youtube.com/playlist?list=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">${esc(L.playlist)} ↗</a></p></div>`).join('')}`;
+  const sumHtml = `<div class="box"><h2><i>${IC.doc}</i>${esc(L.sumH)}</h2><p lang="${sumLangEn ? 'en' : 'hi'}">${esc(sumText)}</p>${c.sumEn ? `<button class="flip" id="flip">${IC.swap}${esc(sumLangEn ? T.en.flipTo : T.hi.flipTo)}</button>` : ''}</div>`;
+  const wordsHtml = `<div class="box"><h2><i>${IC.abc}</i>${esc(L.wordsH)}</h2><ul class="words">${c.terms.map((w, k) => `<li><span class="w"><b lang="en">${esc(w[0])}</b><span lang="hi">${esc(w[1])}</span></span>${canSpeak ? `<button class="say" data-say="${k}" aria-label="${esc(L.hear(w[0]))}">${IC.speak}</button>` : ''}</li>`).join('')}</ul><p class="tip">${esc(L.wordsTip)}</p></div>`;
+  app.innerHTML = band + `<div class="wrap">
     <div class="watch">
       <section>
         <div class="player" id="player">${cover}</div>
         <div class="vt">${esc(v.title)}</div>
-        <div class="vmeta"><span>${esc(v.channel)}</span>${vi === 0 ? `<span class="pill star">${esc(L.start)}</span>` : ''}<span class="pill ${esc(v.lang)}">${esc(L[v.lang] || v.lang)}</span>${v.checked ? '' : `<span class="pill unknown">${esc(L.unchecked)}</span>`}</div>
+        <div class="vmeta"><span class="ch">${esc(v.channel)}</span>${vi === 0 ? `<span class="pill star">${esc(L.start)}</span>` : ''}<span class="pill ${esc(v.lang)}">${esc(L[v.lang] || v.lang)}</span>${v.checked ? '' : `<span class="pill">${esc(L.unchecked)}</span>`}</div>
         <div class="acts">
-          <button class="btn ${seen(v.id) ? 'on' : ''}" id="mark">${esc(seen(v.id) ? L.marked : L.mark)}</button>
-          <a class="btn" href="${ytUrl(v.id)}" target="_blank" rel="noopener">${esc(L.openYt)}</a>
+          <button class="btn ${seen(v.id) ? 'on' : ''}" id="mark">${IC.check}<span>${esc(seen(v.id) ? L.marked : L.mark)}</span></button>
+          <a class="btn" href="${ytUrl(v.id)}" target="_blank" rel="noopener">${IC.ext}${esc(L.openYt)}</a>
         </div>
-        <div class="seg" role="tablist">${[['videos', L.tVideos], ['sum', L.tSum], ['words', L.tWords]].map(([id, l]) => `<button role="tab" data-tab="${id}" aria-selected="${tab === id}" aria-controls="p-${id}">${esc(l)}</button>`).join('')}</div>
+        <div class="tabs" role="tablist">${[['videos', L.tVideos], ['sum', L.tSum], ['words', L.tWords]].map(([id, l]) => `<button role="tab" data-tab="${id}" aria-selected="${tab === id}" aria-controls="p-${id}">${esc(l)}</button>`).join('')}</div>
         ${pane('videos', videosHtml)}
       </section>
       <aside>
         ${pane('sum', sumHtml)}${pane('words', wordsHtml)}
         <div class="nav2">
-          ${prev ? `<a href="#${slug(prev)}"><small>${esc(L.prev)}</small>${esc(name(prev))}</a>` : '<span></span>'}
-          ${next ? `<a class="next" href="#${slug(next)}"><small>${esc(L.next)}</small>${esc(name(next))}</a>` : '<span></span>'}
+          ${prev ? `<a href="#${slug(prev)}"><small>‹ ${esc(L.prev)}</small>${esc(name(prev))}</a>` : '<span></span>'}
+          ${next ? `<a class="next" href="#${slug(next)}"><small>${esc(L.next)} ›</small>${esc(name(next))}</a>` : '<span></span>'}
         </div>
       </aside>
-    </div>`;
+    </div></div>`;
   const go = document.getElementById('go');
   if (go) go.addEventListener('click', () => {
     document.getElementById('player').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0&playsinline=1" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   });
   document.getElementById('mark').addEventListener('click', () => {
     st.seen = seen(v.id) ? st.seen.filter(x => x !== v.id) : [...st.seen, v.id]; save();
-    const b = document.getElementById('mark'); b.classList.toggle('on', seen(v.id)); b.textContent = seen(v.id) ? L.marked : L.mark;
+    const b = document.getElementById('mark'); b.classList.toggle('on', seen(v.id)); b.querySelector('span').textContent = seen(v.id) ? L.marked : L.mark;
   });
   const fl = document.getElementById('flip');
   if (fl) fl.addEventListener('click', () => { st.sumFlip = !st.sumFlip; save(); watch(c, vi, true); });
@@ -326,11 +391,12 @@ function firstRun() {
   const box = document.getElementById('first');
   if (st.ui) { box.innerHTML = ''; return; }
   box.innerHTML = `<div class="first" role="dialog" aria-modal="true" aria-labelledby="fh"><div class="in">
-    <div class="logo"><i></i><span><b>जिज्ञासा</b></span></div>
-    <h1 id="fh">भाषा चुनें<br>Choose language</h1>
-    <p>ऐप के बटन और लिखी बातें इसी भाषा में दिखेंगी। बाद में ऊपर से बदल सकते हैं।<br>You can change it any time from the top bar.</p>
+    <svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#fff"/><circle cx="24" cy="21" r="11" fill="#ffc12e"/><path d="M21 15.5v11l9-5.5z" fill="#4338ca"/><rect x="15" y="36" width="18" height="4" rx="2" fill="#4338ca" opacity=".8"/></svg>
+    <div class="nm">जिज्ञासा</div><div class="mean">Jigyasa · curiosity</div>
+    <h1 id="fh">भाषा चुनें · Choose language</h1>
     <button data-pick="hi" lang="hi">हिंदी<small>बटन और सार हिंदी में</small></button>
     <button data-pick="en" lang="en">English<small>Buttons and summaries in English</small></button>
+    <p>बाद में ऊपर से बदल सकते हैं · You can change it later at the top.</p>
   </div></div>`;
   box.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { st.ui = b.dataset.pick; save(); box.innerHTML = ''; route(); }));
   box.querySelector('[data-pick]').focus();
@@ -340,7 +406,7 @@ document.querySelector('.lsw').addEventListener('click', e => {
   st.ui = b.dataset.ui; st.sumFlip = false; save(); route(); firstRun();
 });
 app.addEventListener('click', e => {
-  const b = e.target.closest('.chip');
+  const b = e.target.closest('[data-k]');
   if (b) { st[b.dataset.k] = b.dataset.v; save(); home(); }
 });
 app.addEventListener('change', e => { if (e.target.id === 'hiOnly') { st.hiOnly = e.target.checked; save(); home(); } });
