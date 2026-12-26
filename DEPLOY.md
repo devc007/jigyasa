@@ -1,4 +1,4 @@
-# Put Padhai Tube online (videos play inside the page)
+# Put Jigyasa online (videos play inside the page)
 
 The whole app is one file: `docs/index.html`. Any static host works. Videos play in-page only from a real website (https), not from claude.ai and not by double-clicking the file.
 

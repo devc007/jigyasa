@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Padhai Tube</title>
+<title>Jigyasa</title>
 <meta name="description" content="Picked YouTube videos for every Class 9 and 10 NCERT Maths and Science chapter, with Hindi and English help.">
-<meta name="claude:search" content="Padhai Tube version 2 is a phone-first study video app for Class 9 and 10 students who think in Hindi. The whole interface switches between Hindi and English. Students pick class and subject, see a chapter list with progress, and open a chapter to watch a picked YouTube video, read a short summary in Hindi or English, and learn key English words with Hindi meanings and a button to hear each word spoken.">
+<meta name="claude:search" content="Jigyasa (जिज्ञासा, curiosity) is a phone-first study video app for Class 9 and 10 students who think in Hindi. The whole interface switches between Hindi and English. Students pick class and subject, see a chapter list with progress, and open a chapter to watch a picked YouTube video, read a short summary in Hindi or English, and learn key English words with Hindi meanings and a button to hear each word spoken.">
 <meta name="theme-color" content="#1b1f5e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -138,7 +138,7 @@ footer p{margin:0 0 6px;max-width:85ch}
 <body>
 <header class="top">
   <div class="in">
-    <a class="logo" href="#home"><i></i><span id="logoTxt">पढ़ाई <b>ट्यूब</b></span></a>
+    <a class="logo" href="#home"><i></i><span id="logoTxt"><b>जिज्ञासा</b></span></a>
     <button class="ib" id="sbtn" aria-expanded="false" aria-controls="sbar"><span class="sr" id="sbtnL">खोजें</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
     <div class="lsw" role="group" aria-label="Language / भाषा"><button data-ui="hi" lang="hi">हिं</button><button data-ui="en" lang="en">EN</button></div>
   </div>
@@ -165,7 +165,7 @@ const T = {
   hear:w=>`"${w}" सुनें`, prev:'‹ पिछला अध्याय', next:'अगला अध्याय ›', course:'हिंदी माध्यम पूरा कोर्स', playlist:'प्लेलिस्ट खोलें ↗',
   results:q=>`“${q}” के नतीजे`, found:n=>n+' अध्याय मिले', none:'कुछ नहीं मिला। हिंदी या अंग्रेज़ी में अध्याय का नाम लिखकर देखें।', unchecked:'अभी जाँचा नहीं',
   foot:['वीडियो YouTube के अपने प्लेयर में चलते हैं। हम कोई वीडियो कॉपी नहीं करते, सिर्फ़ हर अध्याय के लिए अच्छे वीडियो चुनते हैं।','भाषा का टैग चैनल और वीडियो के नाम से लगाया गया अनुमान है। सार अध्याय के विषय से लिखा गया है। कक्षा 9 के अध्याय 2026-27 की नई NCERT किताबों (गणित मंजरी, Exploration) से हैं।'],
-  logo:'पढ़ाई <b>ट्यूब</b>'
+  logo:'<b>जिज्ञासा</b>'
  },
  en: {
   search:'Search', searchPh:'Search a chapter or word: Light, प्रकाश, Triangles…',
@@ -181,7 +181,7 @@ const T = {
   hear:w=>`Hear "${w}"`, prev:'‹ Previous chapter', next:'Next chapter ›', course:'Full Hindi-medium course', playlist:'Open playlist ↗',
   results:q=>`Results for “${q}”`, found:n=>n+(n===1?' chapter found':' chapters found'), none:'Nothing found. Try the chapter name in Hindi or English.', unchecked:'not checked yet',
   foot:['Videos play in YouTube’s own player. We copy no videos; we only pick good ones for each chapter.','Language tags are a guess from the channel and video title. Summaries describe the chapter. Class 9 chapters follow the new 2026-27 NCERT books (Ganita Manjari, Exploration).'],
-  logo:'Padhai <b>Tube</b>'
+  logo:'<b>Jigyasa</b>'
  }
 };
 const app = document.getElementById('app');
@@ -189,7 +189,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const CAN_EMBED = location.protocol.startsWith('http') && !/claude|anthropic/i.test(location.hostname);
 const ytUrl = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
 const thumb = id => CAN_EMBED ? `<img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : '';
-const KEY = 'padhai-tube-v2';
+const KEY = 'padhai-tube-v2'; // old key kept so saved progress still loads
 let st = {ui:null, cls:'10', sub:'maths', hiOnly:false, seen:[], last:null, tab:'videos', sumFlip:false};
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 if ('lang' in st) { st.hiOnly = st.lang === 'hi'; delete st.lang; }
@@ -326,7 +326,7 @@ function firstRun() {
   const box = document.getElementById('first');
   if (st.ui) { box.innerHTML = ''; return; }
   box.innerHTML = `<div class="first" role="dialog" aria-modal="true" aria-labelledby="fh"><div class="in">
-    <div class="logo"><i></i><span>पढ़ाई <b>ट्यूब</b></span></div>
+    <div class="logo"><i></i><span><b>जिज्ञासा</b></span></div>
     <h1 id="fh">भाषा चुनें<br>Choose language</h1>
     <p>ऐप के बटन और लिखी बातें इसी भाषा में दिखेंगी। बाद में ऊपर से बदल सकते हैं।<br>You can change it any time from the top bar.</p>
     <button data-pick="hi" lang="hi">हिंदी<small>बटन और सार हिंदी में</small></button>

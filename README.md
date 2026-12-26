@@ -1,4 +1,6 @@
-# Padhai Tube (version 2)
+# Jigyasa (version 2)
+
+Jigyasa (जिज्ञासा) means curiosity. The app was first called Padhai Tube; the repository keeps that name.
 
 A HackerTube-style study video finder for Class 9 and 10 students who think in Hindi.
 Pick class, subject and chapter; watch a picked YouTube video, read a short summary, and learn the key English words with Hindi meanings.
