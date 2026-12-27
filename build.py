@@ -9,6 +9,10 @@ from summaries_en import EN
 
 LANG = {"hi": "hi", "hinglish": "hinglish"}  # anything else -> unknown
 ORDER = {"hi": 0, "hinglish": 1, "unknown": 2}
+TOPICS = {}
+tp = os.path.join(here, "topics.json")
+if os.path.exists(tp):
+    TOPICS = json.load(open(tp, encoding="utf-8"))
 vids, courses = {}, []
 with open(os.path.join(here, "videos-found.tsv"), encoding="utf-8") as f:
     for row in csv.reader(f, delimiter="\t"):
@@ -17,6 +21,8 @@ with open(os.path.join(here, "videos-found.tsv"), encoding="utf-8") as f:
         cls, sub, ch, vid, channel, title, lang, verified = row
         lang = LANG.get(lang, "unknown")
         item = {"id": vid, "channel": channel, "title": title, "lang": lang, "checked": verified == "y"}
+        if TOPICS.get(vid):
+            item["topics"] = TOPICS[vid]
         if ch == "PL":
             courses.append({"cls": cls, "sub": sub, **item})
             continue
@@ -39,4 +45,4 @@ blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 os.makedirs(os.path.join(here, "docs"), exist_ok=True)
 open(os.path.join(here, "docs", "index.html"), "w", encoding="utf-8").write(tpl.replace("/*DATA*/null", blob))
 missing = [f"{c['cls']}-{c['sub']}-{c['n']}" for c in chapters if not c["videos"]]
-print(len(chapters), "chapters,", sum(len(c["videos"]) for c in chapters), "videos,", len(courses), "courses; missing:", missing)
+print(sum(1 for c in chapters for v in c["videos"] if v.get("topics")), "videos with topics;", len(chapters), "chapters,", sum(len(c["videos"]) for c in chapters), "videos,", len(courses), "courses; missing:", missing)

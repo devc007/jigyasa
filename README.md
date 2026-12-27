@@ -21,6 +21,8 @@ Pick class, subject and chapter; watch a picked YouTube video, read a short summ
 - `docs/manifest.webmanifest`, `docs/icon.svg`, `docs/sw.js` – make the site installable on phones.
 - `videos-found.tsv` – every video picked, with channel and language tag (tab separated).
 - `data.json` – built data (chapters + videos).
+- `fetch_topics.py` – reads timestamps from video descriptions into `topics.json` (needs a YouTube API key).
+- `.github/workflows/topics.yml` – runs it on GitHub with the key saved as a secret.
 - `build.py` – rebuilds `data.json` and `docs/index.html`: `python3 build.py`.
 
 ## Coverage (Dec 25, 2026)
@@ -32,3 +34,19 @@ Pick class, subject and chapter; watch a picked YouTube video, read a short summ
 - Language tags are guesses from channel and title, not from watching. Most picks are Hinglish; true Hindi-medium videos are few so far.
 - Summaries describe the NCERT chapter, not the specific video.
 - Picks were made by hand from big, trusted channels (one-shot full chapter videos), not ranked by student comments yet.
+
+## Topic jump points (version 3, Dec 27, 2026)
+Under each video, Jigyasa lists the parts of the video with their start times, taken from the timestamps the teacher wrote in the video's own YouTube description. Tapping one jumps the player there (YouTube IFrame Player API), the part playing now is highlighted, and search also finds these topics. Videos whose description has no timestamps show no list. Nothing is made from captions, transcripts or AI; labels are kept exactly as written (Devanagari labels count as Hindi, the rest as English).
+
+`fetch_topics.py` reads the descriptions with the YouTube Data API (`videos.list`, about 1 quota unit per 50 videos; the free daily quota is 10,000 units) and writes `topics.json`. `build.py` puts them into the site.
+
+### Get a free YouTube Data API key
+1. Open the Google Cloud console (console.cloud.google.com) with your Google account and create a project, for example `jigyasa`.
+2. APIs & Services > Library > search "YouTube Data API v3" > Enable.
+3. APIs & Services > Credentials > Create credentials > API key. Then Edit the key > API restrictions > Restrict key > tick YouTube Data API v3 > Save.
+
+### Run it
+- On GitHub: repository Settings > Secrets and variables > Actions > New repository secret, name `YOUTUBE_API_KEY`, paste the key. Then Actions > "Fetch topic jump points" > Run workflow. It also runs by itself when `videos-found.tsv` changes, and commits the new `topics.json` and site.
+- Or on your computer: `YOUTUBE_API_KEY=your-key python3 fetch_topics.py && python3 build.py`
+
+Never put the key in a file in this repository.
