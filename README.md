@@ -1,6 +1,6 @@
-# Jigyasa (version 2)
+# Jigyasa (version 3)
 
-Jigyasa (जिज्ञासा) means curiosity. The app was first called Padhai Tube; the repository keeps that name.
+Jigyasa (जिज्ञासा) means curiosity. The app was first called Padhai Tube.
 
 A HackerTube-style study video finder for Class 9 and 10 students who think in Hindi.
 Pick class, subject and chapter; watch a picked YouTube video, read a short summary, and learn the key English words with Hindi meanings.
@@ -25,15 +25,19 @@ Pick class, subject and chapter; watch a picked YouTube video, read a short summ
 - `.github/workflows/topics.yml` – runs it on GitHub with the key saved as a secret.
 - `build.py` – rebuilds `data.json` and `docs/index.html`: `python3 build.py`.
 
-## Coverage (Dec 25, 2026)
+## Coverage (Dec 28, 2026)
 - Class 10 Maths: all 14 chapters. Class 10 Science: all 13 chapters (current NCERT books).
 - Class 9 Maths: Ganita Manjari Part 1, chapters 1 to 8 (new 2026-27 book). Class 9 Science: Exploration, chapters 2 to 13 (chapter 1 is an introduction).
-- 53 videos, each checked to exist and allow embedding (YouTube oEmbed), plus 3 Hindi-medium course playlists for Class 10 Science.
+- 151 different videos across the 47 chapters, each marked as checked in `videos-found.tsv` (exists and allows embedding, YouTube oEmbed). Two of them serve two chapters each.
+- By language tag: about two thirds Hindi, most of the rest Hinglish, and a few unknown.
+- 100 of the chapter entries are from Khan Academy India - Hindi medium. Every chapter has at least one Hindi-tagged video except chapter 13 of Class 9 Science and chapter 13 of Class 10 Science.
+- 3 Hindi-medium course playlists for Class 10 Science. Two of them are not checked yet.
 
 ## Known limits
-- Language tags are guesses from channel and title, not from watching. Most picks are Hinglish; true Hindi-medium videos are few so far.
+- Language tags are guesses from channel and title, not from watching.
 - Summaries describe the NCERT chapter, not the specific video.
-- Picks were made by hand from big, trusted channels (one-shot full chapter videos), not ranked by student comments yet.
+- The first picks were chosen by hand from big, trusted channels (one-shot full chapter videos). The Khan Academy videos were matched to chapters by title. Nothing is ranked by student comments yet.
+- Topic jump points do not show yet: `topics.json` has not been created. See the next section to create it.
 
 ## Topic jump points (version 3, Dec 27, 2026)
 Under each video, Jigyasa lists the parts of the video with their start times, taken from the timestamps the teacher wrote in the video's own YouTube description. Tapping one jumps the player there (YouTube IFrame Player API), the part playing now is highlighted, and search also finds these topics. Videos whose description has no timestamps show no list. Nothing is made from captions, transcripts or AI; labels are kept exactly as written (Devanagari labels count as Hindi, the rest as English).
