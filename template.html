@@ -71,6 +71,14 @@ main{padding-block:18px 48px}
 .bar i{display:block;height:100%;border-radius:inherit;background:var(--ok)}
 .cont{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:var(--r);padding:10px 12px 10px 10px;margin:0 0 22px;text-decoration:none;box-shadow:var(--sh);border:1px solid var(--line)}
 .cont .art{width:120px;flex:none;border-radius:14px}
+.crow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;margin:0 0 22px;padding:2px 2px 10px}
+.crow li{flex:0 0 min(78%,260px);scroll-snap-align:start}
+.cw{display:block;height:100%;background:var(--card);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--sh);border:1px solid var(--line)}
+.cw .bar{border-radius:0;height:5px}.cw .bar i{background:var(--brand);border-radius:0}
+.cw .b{padding:8px 12px 12px}
+.cw strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.3;font-size:15px}
+.cw small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.cover .rs{position:absolute;left:12px;bottom:12px;z-index:3;background:#000b;color:#fff;font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px}
 .cont .tx{flex:1}
 .cont small{display:block;color:var(--muted);font-size:14px}
 .cont strong{display:block;line-height:1.3;font-weight:600}
@@ -208,7 +216,7 @@ const T = {
   hello:'आज क्या सीखना है?', helloSub:'कक्षा और विषय चुनें, फिर किसी अध्याय पर टैप करें।',
   cls:n=>'कक्षा '+n, maths:'गणित', science:'विज्ञान', ch:n=>'अध्याय '+n, chs:'अध्याय',
   onlyHi:'सिर्फ़ हिंदी माध्यम', subDone:(a,b)=>`${b} में से ${a} पूरे`,
-  cont:'जहाँ छोड़ा था, वहीं से शुरू करें', vids:n=>n+' वीडियो', noVid:'अभी वीडियो नहीं', noHiVid:'हिंदी माध्यम नहीं',
+  contH:'देखना जारी रखें', resume:x=>x+' से आगे देखें', restart:'शुरू से देखें', cont:'जहाँ छोड़ा था, वहीं से शुरू करें', vids:n=>n+' वीडियो', noVid:'अभी वीडियो नहीं', noHiVid:'हिंदी माध्यम नहीं',
   hi:'हिंदी माध्यम', hinglish:'हिंदी + अंग्रेज़ी', unknown:'भाषा पता नहीं',
   noHiH:n=>`${n} अध्यायों के लिए अभी हिंदी माध्यम वीडियो नहीं मिला`, noHiP:'इनके वीडियो हिंदी और अंग्रेज़ी मिलाकर पढ़ाते हैं। ऊपर का स्विच बंद करके सारे वीडियो देखें।',
   back:'सभी अध्याय', tVideos:'वीडियो', tSum:'सार', tWords:'शब्द',
@@ -225,7 +233,7 @@ const T = {
   hello:'What will you learn today?', helloSub:'Pick your class and subject, then tap a chapter.',
   cls:n=>'Class '+n, maths:'Maths', science:'Science', ch:n=>'Chapter '+n, chs:'Chapters',
   onlyHi:'Hindi medium only', subDone:(a,b)=>`${a} of ${b} done`,
-  cont:'Continue where you left off', vids:n=>n+(n===1?' video':' videos'), noVid:'No video yet', noHiVid:'No Hindi medium',
+  contH:'Continue watching', resume:x=>'Resume from '+x, restart:'Start over', cont:'Continue where you left off', vids:n=>n+(n===1?' video':' videos'), noVid:'No video yet', noHiVid:'No Hindi medium',
   hi:'Hindi medium', hinglish:'Hindi + English', unknown:'Language not known',
   noHiH:n=>`No Hindi-medium video yet for ${n} chapters`, noHiP:'Their videos teach in a mix of Hindi and English. Turn off the switch above to see every video.',
   back:'All chapters', tVideos:'Videos', tSum:'Summary', tWords:'Words',
@@ -263,9 +271,10 @@ const CAN_EMBED = location.protocol.startsWith('http') && !/claude|anthropic/i.t
 const ytUrl = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
 const thumb = id => CAN_EMBED ? `<img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : '';
 const KEY = 'padhai-tube-v2'; // old key kept so saved progress still loads
-let st = {ui:null, cls:'10', sub:'maths', hiOnly:false, seen:[], last:null, tab:'videos', sumFlip:false};
+let st = {ui:null, cls:'10', sub:'maths', hiOnly:false, seen:[], pos:{}, last:null, tab:'videos', sumFlip:false};
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 if ('lang' in st) { st.hiOnly = st.lang === 'hi'; delete st.lang; }
+if (!st.pos || typeof st.pos !== 'object') st.pos = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 const t = () => T[st.ui || 'hi'];
 const seen = id => st.seen.includes(id);
@@ -279,9 +288,24 @@ const chDone = c => c.videos.some(v => seen(v.id));
 const canSpeak = 'speechSynthesis' in window;
 const fmt = t => { const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), x = String(t % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
 const tLabel = x => st.ui === 'en' ? (x.en || x.hi) : (x.hi || x.en);
-let ytp = null, ytTimer = null, ytReady = null;
+let ytp = null, ytTimer = null, ytReady = null, ytSave = null;
 const loadYT = () => ytReady || (ytReady = new Promise(res => { window.onYouTubeIframeAPIReady = res; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); }));
-function stopPlayer() { clearInterval(ytTimer); ytTimer = null; try { ytp && ytp.destroy(); } catch (e) {} ytp = null; }
+function stopPlayer() { clearInterval(ytTimer); ytTimer = null; try { ytSave && ytSave(); } catch (e) {} ytSave = null; try { ytp && ytp.destroy(); } catch (e) {} ytp = null; }
+function keepPos(id, t, d, ch, k) {
+  if (!d || !isFinite(t)) return;
+  if (t < 10 || d - t < 20 || t / d > 0.95) delete st.pos[id];
+  else st.pos[id] = {t: Math.floor(t), d: Math.floor(d), ch, k, at: Date.now()};
+  const ids = Object.keys(st.pos).sort((a, b) => st.pos[b].at - st.pos[a].at);
+  ids.slice(20).forEach(x => delete st.pos[x]);
+  save();
+}
+const resumeList = () => Object.entries(st.pos).sort((a, b) => b[1].at - a[1].at).map(([id, p]) => {
+  const c = byKey[p.ch]; if (!c) return null;
+  const k = c.videos.findIndex(v => v.id === id); if (k < 0) return null;
+  return {id, p, c, k, v: c.videos[k]};
+}).filter(Boolean);
+addEventListener('pagehide', () => { try { ytSave && ytSave(); } catch (e) {} });
+document.addEventListener('visibilitychange', () => { if (document.hidden) try { ytSave && ytSave(); } catch (e) {} });
 const hue = c => c.sub === 'maths' ? 16 + (c.n * 7) % 24 : 336 + (c.n * 7) % 20;
 const grad = c => `background:linear-gradient(140deg,hsl(${hue(c)} 82% 60%),hsl(${hue(c) - 10} 72% 44%))`;
 const art = (c, id, label) => `<div class="art" style="${grad(c)}">${PAT[c.sub]}<span class="no">${c.n}</span>${id ? thumb(id) : ''}${label ? `<span class="tl">${esc(label)}</span>` : ''}${chDone(c) ? '<span class="ok" aria-hidden="true">✓</span>' : ''}</div>`;
@@ -312,12 +336,14 @@ function home() {
   const L = t();
   const cs = DATA.chapters.filter(c => c.cls === st.cls && c.sub === st.sub);
   const last = st.last && byKey[st.last.ch], lv = last && last.videos[st.last.v];
+  const rows = resumeList().slice(0, 6);
   const has = st.hiOnly ? cs.filter(c => hiVids(c).length) : cs, rest = st.hiOnly ? cs.filter(c => !hiVids(c).length) : [];
   app.innerHTML = `<div class="wrap">
     <div class="hello"><h1>${esc(L.hello)}</h1><p>${esc(L.helloSub)}</p></div>
+    ${rows.length ? `<div class="sh"><h2>${esc(L.contH)}<small>${rows.length}</small></h2></div><ul class="crow">${rows.map(r => `<li><a class="cw" href="#${slug(r.c)}-${r.k + 1}${CAN_EMBED ? '-t' + r.p.t : ''}">${art(r.c, r.id)}<div class="bar"><i style="width:${Math.min(100, Math.round(100 * r.p.t / r.p.d))}%"></i></div><div class="b"><strong>${esc(r.v.title)}</strong><small>${esc(name(r.c))}</small><small>${fmt(r.p.t)} / ${fmt(r.p.d)}</small></div></a></li>`).join('')}</ul>` : ''}
     <div class="cls" role="group">${['9', '10'].map(v => `<button data-k="cls" data-v="${v}" aria-pressed="${st.cls === v}">${esc(L.cls(v))}</button>`).join('')}</div>
     <div class="subs">${subTile('maths')}${subTile('science')}</div>
-    ${lv ? `<a class="cont" href="#${st.last.ch}-${st.last.v + 1}">${art(last, lv.id)}<div class="tx"><small>${esc(L.cont)}</small><strong>${esc(name(last))}</strong><small>${esc(L.cls(last.cls))} · ${esc(L[last.sub])} · ${esc(L.ch(last.n))}</small></div><span class="go" aria-hidden="true"></span></a>` : ''}
+    ${!rows.length && lv ? `<a class="cont" href="#${st.last.ch}-${st.last.v + 1}">${art(last, lv.id)}<div class="tx"><small>${esc(L.cont)}</small><strong>${esc(name(last))}</strong><small>${esc(L.cls(last.cls))} · ${esc(L[last.sub])} · ${esc(L.ch(last.n))}</small></div><span class="go" aria-hidden="true"></span></a>` : ''}
     <div class="sh"><h2>${esc(L.chs)}<small>${cs.length}</small></h2><label class="tog"><input type="checkbox" id="hiOnly" ${st.hiOnly ? 'checked' : ''}>${esc(L.onlyHi)}</label></div>
     <ul class="grid">${has.map(card).join('')}</ul>
     ${rest.length ? `<div class="note">${IC.info}<div><strong>${esc(L.noHiH(rest.length))}</strong><p>${esc(L.noHiP)}</p></div></div><ul class="grid">${rest.map(card).join('')}</ul>` : ''}
@@ -340,12 +366,13 @@ function watch(c, vi, keepScroll, startAt) {
   if (!list.length) { app.innerHTML = band + `<div class="wrap"><div class="note" style="margin-top:-50px">${IC.info}<div><strong>${esc(L.noVid)}</strong></div></div></div>`; return; }
   vi = Math.min(Math.max(vi, 0), list.length - 1);
   const v = list[vi];
+  const saved = st.pos[v.id], resumeAt = CAN_EMBED && saved ? saved.t : 0;
   st.cls = c.cls; st.sub = c.sub; st.last = {ch: slug(c), v: vi}; save();
   const course = DATA.courses.filter(p => p.cls === c.cls && p.sub === c.sub);
   const sumLangEn = (st.ui === 'en') !== !!st.sumFlip;
   const sumText = sumLangEn ? (c.sumEn || c.sum) : c.sum;
   const cover = CAN_EMBED
-    ? `<button class="cover ${c.sub}" id="go" aria-label="${esc(L.play)}">${PAT[c.sub]}${thumb(v.id)}<span class="play"></span></button>`
+    ? `<button class="cover ${c.sub}" id="go" aria-label="${esc(L.play)}">${PAT[c.sub]}${thumb(v.id)}<span class="play"></span>${resumeAt ? `<span class="rs">${esc(L.resume(fmt(resumeAt)))}</span>` : ''}</button>`
     : `<a class="cover ${c.sub}" href="${ytUrl(v.id)}" target="_blank" rel="noopener" aria-label="${esc(L.openYt)}">${PAT[c.sub]}<span class="play"></span><span class="hint">${esc(L.previewHint)}</span></a>`;
   const tab = ['videos', 'sum', 'words'].includes(st.tab) ? st.tab : 'videos';
   const pane = (id, html) => `<div class="pane" id="p-${id}" role="tabpanel" ${tab === id ? '' : 'hidden'}>${html}</div>`;
@@ -364,6 +391,7 @@ function watch(c, vi, keepScroll, startAt) {
         <div class="acts">
           <button class="btn ${seen(v.id) ? 'on' : ''}" id="mark">${IC.check}<span>${esc(seen(v.id) ? L.marked : L.mark)}</span></button>
           <a class="btn" href="${ytUrl(v.id)}" target="_blank" rel="noopener">${IC.ext}${esc(L.openYt)}</a>
+          ${resumeAt ? `<button class="btn" id="restart">${esc(L.restart)}</button>` : ''}
         </div>
         ${topicsHtml}
         <div class="tabs" role="tablist">${[['videos', L.tVideos], ['sum', L.tSum], ['words', L.tWords]].map(([id, l]) => `<button role="tab" data-tab="${id}" aria-selected="${tab === id}" aria-controls="p-${id}">${esc(l)}</button>`).join('')}</div>
@@ -386,9 +414,12 @@ function watch(c, vi, keepScroll, startAt) {
       if (!document.getElementById('ytp')) return;
       ytp = new YT.Player('ytp', {width: '100%', height: '100%', videoId: v.id, host: 'https://www.youtube-nocookie.com',
         playerVars: {autoplay: 1, rel: 0, playsinline: 1, start: at || 0},
-        events: {onReady: e => { e.target.playVideo(); if (tps.length) ytTimer = setInterval(mark, 1000); }}});
+        events: {onReady: e => { e.target.playVideo(); let n = 0; ytTimer = setInterval(() => { if (tps.length) mark(); if (++n % 5 === 0) savePos(); }, 1000); },
+          onStateChange: e => { if (e.data === 0) { delete st.pos[v.id]; save(); } else if (e.data === 2) savePos(); }}});
+      ytSave = savePos;
     });
   };
+  const savePos = () => { if (!ytp || !ytp.getCurrentTime || !ytp.getDuration) return; keepPos(v.id, ytp.getCurrentTime(), ytp.getDuration(), slug(c), vi); };
   const mark = () => {
     if (!ytp || !ytp.getCurrentTime) return;
     const now = ytp.getCurrentTime(); let cur = -1;
@@ -396,7 +427,9 @@ function watch(c, vi, keepScroll, startAt) {
     app.querySelectorAll('[data-seek]').forEach(b => b.setAttribute('aria-current', String(+b.dataset.i === cur)));
   };
   const go = document.getElementById('go');
-  if (go) go.addEventListener('click', () => play(0));
+  if (go) go.addEventListener('click', () => play(resumeAt));
+  const rb = document.getElementById('restart');
+  if (rb) rb.addEventListener('click', () => { rb.remove(); const r = document.querySelector('#player .rs'); if (r) r.remove(); play(0); });
   app.querySelectorAll('[data-seek]').forEach(b => b.addEventListener('click', () => { play(+b.dataset.seek); document.getElementById('player').scrollIntoView({block: 'nearest', behavior: 'smooth'}); }));
   if (startAt) play(startAt);
   document.getElementById('mark').addEventListener('click', () => {
